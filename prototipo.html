@@ -247,14 +247,14 @@
   <section>
     <div class="container">
       <h2 class="sec-titulo">Lições por classe</h2>
-      <p class="sec-sub">3º Trimestre de 2026 · <b>Adultos:</b> A Igreja dos Gentios (Atos 13–28) · <b>Jovens:</b> Lições do livro de Juízes · <b>Adolescentes:</b> A vida do apóstolo Paulo</p>
+      <p class="sec-sub">3º Trimestre de 2026 · <b>Adultos:</b> A Igreja dos Gentios — da chamada missionária à consolidação do Evangelho entre os povos · <b>Jovens:</b> Fidelidade às Escrituras em oposição à apostasia (lições espirituais no livro de Juízes) · <b>Adolescentes:</b> Apóstolo Paulo, o Grande Missionário</p>
       <div class="abas">
         <button class="aba ativa" onclick="aba(this,'Adultos')">Adultos</button>
         <button class="aba" onclick="aba(this,'Jovens')">Jovens</button>
         <button class="aba" onclick="aba(this,'Adolescentes')">Adolescentes</button>
       </div>
       <div class="grid g3" id="lista-licoes"></div>
-      <div class="aviso">🔓 A <b>Lição 5 de Adultos</b> está aberta como demonstração gratuita. As demais fazem parte do EBD Dinâmica Premium. Títulos ilustrativos: material complementar autoral, alinhado aos textos bíblicos estudados em cada classe.</div>
+      <div class="aviso">🔓 A <b>Lição 5 de Adultos</b> está aberta como demonstração gratuita. As demais fazem parte do EBD Dinâmica Premium. Os títulos seguem o currículo do trimestre em uso nas classes (Lições Bíblicas · CPAD); todo o conteúdo do EBD Dinâmica é complementar e autoral.</div>
     </div>
   </section>
 </div>
@@ -265,9 +265,9 @@
     <div class="container">
       <div class="migalha"><a onclick="ir('home')">Início</a> › <a onclick="ir('catalogo')">Lições</a> › <span id="licao-classe">Adultos</span> › Lição 5</div>
       <span class="badge badge-gratis">DEMONSTRAÇÃO GRATUITA</span>
-      <h1 style="font-size:1.9rem;margin-top:10px">Lição 5 — O Deus Desconhecido: Cristo Anunciado no Areópago</h1>
+      <h1 style="font-size:1.9rem;margin-top:10px">Lição 5 — Cristo entre os Filósofos: o Deus Desconhecido se Revela</h1>
       <div class="licao-meta">
-        <span><strong>Texto bíblico:</strong> Atos 17.15-34</span>
+        <span><strong>Texto bíblico:</strong> Atos 17.15-34 (leitura em classe: At 17.15-20,30-32)</span>
         <span><strong>Data:</strong> 02/08/2026</span>
         <span><strong>Classe:</strong> <span id="licao-classe2">Adultos</span></span>
         <span><strong>Trimestre:</strong> 3º/2026 — A Igreja dos Gentios</span>
@@ -326,7 +326,7 @@
     <div class="container">
       <div class="migalha"><a onclick="ir('home')">Início</a> › <a onclick="ir('catalogo')">Lições</a> › Adultos › Lição 5</div>
       <span class="badge badge-premium">ÁREA PREMIUM · SIMULAÇÃO</span>
-      <h1 style="font-size:1.9rem;margin-top:10px">Lição 5 — O Deus Desconhecido: Cristo Anunciado no Areópago</h1>
+      <h1 style="font-size:1.9rem;margin-top:10px">Lição 5 — Cristo entre os Filósofos: o Deus Desconhecido se Revela</h1>
       <div class="licao-meta">
         <span><strong>Texto bíblico:</strong> Atos 17.15-34</span>
         <span><strong>Plano de aula:</strong> <select id="duracao" onchange="mudaDuracao()" style="padding:4px 8px;border-radius:6px;border:1px solid var(--borda)"><option>45 minutos</option><option>30 minutos</option><option>60 minutos</option></select></span>
@@ -392,7 +392,7 @@
       <div class="chat">
         <div class="chat-cab">
           <div class="avatar">🤖</div>
-          <div><b>Assistente EBD Dinâmica</b><small>Contexto: Lição 5 — O Deus Desconhecido: Cristo Anunciado no Areópago (Atos 17)</small></div>
+          <div><b>Assistente EBD Dinâmica</b><small>Contexto: Lição 5 — Cristo entre os Filósofos (Atos 17)</small></div>
         </div>
         <div class="chat-corpo" id="chat-corpo">
           <div class="msg msg-ia">A paz do Senhor, professor! Sou o Assistente EBD Dinâmica. Posso explicar tópicos da lição, sugerir aplicações por faixa etária e ajudar no plano de aula. Como posso ajudar na sua preparação?</div>
@@ -497,28 +497,49 @@ function ir(p){
 /* catálogo */
 const licoes = {
   Adultos:[
-    {n:1,t:'Enviados pelo Espírito: a missão aos gentios começa',r:'Atos 13'},
-    {n:2,t:'Uma porta de fé aberta para as nações',r:'Atos 14'},
-    {n:3,t:'Salvos pela graça: o concílio de Jerusalém',r:'Atos 15'},
-    {n:4,t:'Guiados pelo Espírito além das fronteiras',r:'Atos 16'},
-    {n:5,t:'O Deus Desconhecido: Cristo Anunciado no Areópago',r:'Atos 17.15-34',gratis:true},
-    {n:6,t:'Graça suficiente na cidade de Corinto',r:'Atos 18'},
+    {n:1,t:'O Chamado para os Gentios',r:'Atos 13.1-12'},
+    {n:2,t:'A Porta da Fé se Abre entre os Gentios',r:'Atos 13.44-52'},
+    {n:3,t:'A Graça que Alcança todas as Nações',r:'Atos 15.1-5,28-29,36-39'},
+    {n:4,t:'O Espírito que nos Guia para além das Fronteiras',r:'Atos 16.11-18,25-31'},
+    {n:5,t:'Cristo entre os Filósofos: o Deus Desconhecido se Revela',r:'Atos 17.15-20,30-32',gratis:true},
+    {n:6,t:'A Suficiência da Graça na Cidade de Corinto',r:'Atos 18.1-11'},
+    {n:7,t:'Quando o Espírito Sopra em Éfeso',r:'Atos 19.1-12'},
+    {n:8,t:'Despedida em Éfeso: entre Lágrimas e Alertas',r:'Atos 20.17-25,36-38'},
+    {n:9,t:'Coragem para Testemunhar: Paulo diante da Multidão',r:'Atos 21.27-40; 22.1-7'},
+    {n:10,t:'Uma Esperança Inabalável perante os Poderosos',r:'Atos 24.1-6,10-16'},
+    {n:11,t:'Entre Tempestades e Promessas',r:'Atos 27.9-15,21-26'},
+    {n:12,t:'O Evangelho Chega ao Coração do Império',r:'Atos 28.16-24,28-31'},
+    {n:13,t:'A Missão Continua em Nós',r:'Atos 1.8'},
   ],
   Jovens:[
-    {n:1,t:'Quando cada um fazia o que achava certo',r:'Juízes 2'},
-    {n:2,t:'Fidelidade a Deus em tempos de infidelidade',r:'Juízes 2-3'},
-    {n:3,t:'Débora: coragem que levanta uma geração',r:'Juízes 4-5'},
-    {n:4,t:'Gideão: força na fraqueza',r:'Juízes 6-7'},
-    {n:5,t:'Jefté: promessas, pressa e sabedoria',r:'Juízes 11'},
-    {n:6,t:'Sansão: dons de Deus, escolhas humanas',r:'Juízes 13-16'},
+    {n:1,t:'O Livro de Juízes: quando cada um fazia o que parecia certo',r:'Livro de Juízes'},
+    {n:2,t:'Fidelidade a Deus: uma questão de escolha',r:'Livro de Juízes'},
+    {n:3,t:'Clamor e Libertação: a liderança de Otniel',r:'Livro de Juízes'},
+    {n:4,t:'Eúde e Sangar: Deus usa os improváveis',r:'Livro de Juízes'},
+    {n:5,t:'Débora e Baraque: união para fazer a obra de Deus',r:'Livro de Juízes'},
+    {n:6,t:'Gideão: Deus transforma a insegurança em coragem',r:'Livro de Juízes'},
+    {n:7,t:'O Fim da Liderança de Gideão e o Governo de Abimeleque',r:'Livro de Juízes'},
+    {n:8,t:'Jefté: de rejeitado a libertador',r:'Livro de Juízes'},
+    {n:9,t:'Sansão: a força e a fraqueza de um jovem',r:'Livro de Juízes'},
+    {n:10,t:'Sansão: entre vitórias e derrotas',r:'Livro de Juízes'},
+    {n:11,t:'Crise Espiritual e Falsa Religiosidade',r:'Jz 17.5'},
+    {n:12,t:'Tempos de Decadência Moral e Maldade',r:'Livro de Juízes'},
+    {n:13,t:'Esperança em Meio ao Caos: aguardando a vinda do Rei',r:'Jz 21.25'},
   ],
   Adolescentes:[
-    {n:1,t:'De perseguidor a pregador',r:'Atos 9'},
-    {n:2,t:'Chamado para ir mais longe',r:'Atos 13'},
-    {n:3,t:'Coragem em Filipos',r:'Atos 16'},
-    {n:4,t:'Um louvor no meio da prisão',r:'Atos 16.25-34'},
-    {n:5,t:'Paulo em Atenas: o Deus que ninguém conhecia',r:'Atos 17'},
-    {n:6,t:'Amigos de missão em Corinto',r:'Atos 18'},
+    {n:1,t:'A Igreja e a Época do Apóstolo Paulo',r:'Atos dos Apóstolos'},
+    {n:2,t:'A Grande Mudança: de perseguidor a perseguido',r:'Atos dos Apóstolos'},
+    {n:3,t:'Os Primeiros Passos de Paulo',r:'Atos dos Apóstolos'},
+    {n:4,t:'A Primeira Viagem Missionária',r:'Atos dos Apóstolos'},
+    {n:5,t:'O Primeiro Diário de Viagem',r:'Atos dos Apóstolos'},
+    {n:6,t:'O Concílio de Jerusalém',r:'Atos 15'},
+    {n:7,t:'A Segunda Viagem Missionária',r:'Atos 15.36-41; 16.6-10'},
+    {n:8,t:'O Segundo Diário de Viagem',r:'Atos dos Apóstolos'},
+    {n:9,t:'A Terceira Viagem Missionária',r:'Atos dos Apóstolos'},
+    {n:10,t:'O Terceiro Diário de Viagem',r:'Atos dos Apóstolos'},
+    {n:11,t:'A Prisão e o Julgamento de Paulo',r:'Atos 23.25-35'},
+    {n:12,t:'Os Amigos e Cooperadores de Paulo',r:'Atos dos Apóstolos'},
+    {n:13,t:'A Partida e o Legado de Paulo',r:'Atos dos Apóstolos'},
   ]
 };
 let classeAtual='Adultos';
