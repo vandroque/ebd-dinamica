@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBD Dinâmica — Protótipo</title>
+<style>
+  :root{
+    --azul:#1e3a5f; --azul-esc:#142840; --azul-claro:#eef3f9;
+    --dourado:#c9a227; --dourado-claro:#f7f0da;
+    --texto:#2b2f36; --cinza:#6b7280; --borda:#e3e8ef;
+    --verde:#2e7d52; --branco:#fff;
+    --radius:12px; --sombra:0 4px 16px rgba(20,40,64,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--texto);background:#fafbfd;line-height:1.6}
+  h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;color:var(--azul);line-height:1.25}
+  a{color:var(--azul);text-decoration:none}
+  .container{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* barra de protótipo */
+  .proto-bar{background:var(--dourado);color:var(--azul-esc);text-align:center;font-size:.78rem;padding:4px;font-weight:600;letter-spacing:.03em}
+
+  /* header */
+  header{background:var(--branco);border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--azul);cursor:pointer}
+  .logo span{color:var(--dourado)}
+  .nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .nav-links a{font-size:.92rem;font-weight:500;color:#3d4756}
+  .nav-links a:hover{color:var(--azul)}
+  .btn{display:inline-block;padding:10px 22px;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:.15s}
+  .btn-primario{background:var(--azul);color:#fff}
+  .btn-primario:hover{background:var(--azul-esc)}
+  .btn-dourado{background:var(--dourado);color:var(--azul-esc)}
+  .btn-dourado:hover{filter:brightness(1.07)}
+  .btn-contorno{background:transparent;border:1.5px solid var(--azul);color:var(--azul)}
+  .btn-sm{padding:6px 14px;font-size:.85rem}
+
+  /* páginas */
+  .pagina{display:none}
+  .pagina.ativa{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* hero */
+  .hero{background:linear-gradient(135deg,var(--azul-esc) 0%,var(--azul) 60%,#2c5282 100%);color:#fff;padding:72px 0 84px;text-align:center}
+  .hero h1{color:#fff;font-size:2.5rem;max-width:760px;margin:0 auto 18px}
+  .hero h1 em{color:var(--dourado);font-style:normal}
+  .hero p{max-width:640px;margin:0 auto 30px;font-size:1.12rem;color:#dbe4f0}
+  .hero .selo{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 16px;border-radius:999px;font-size:.82rem;margin-bottom:22px;letter-spacing:.04em}
+
+  section{padding:56px 0}
+  .sec-titulo{text-align:center;margin-bottom:8px;font-size:1.8rem}
+  .sec-sub{text-align:center;color:var(--cinza);max-width:620px;margin:0 auto 36px}
+
+  .grid{display:grid;gap:22px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+
+  .card{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);padding:26px;box-shadow:var(--sombra)}
+  .card h3{font-size:1.08rem;margin-bottom:8px}
+  .card p{font-size:.92rem;color:var(--cinza)}
+  .icone{width:44px;height:44px;border-radius:10px;background:var(--dourado-claro);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px}
+
+  /* classes */
+  .classe-card{border-top:4px solid var(--dourado);text-align:center}
+  .classe-card .faixa{font-size:.78rem;color:var(--cinza);text-transform:uppercase;letter-spacing:.08em}
+
+  /* planos */
+  .plano{position:relative;text-align:center;display:flex;flex-direction:column}
+  .plano .preco{font-size:1.9rem;font-weight:700;color:var(--azul);margin:10px 0 2px;font-family:Georgia,serif}
+  .plano .preco small{font-size:.85rem;color:var(--cinza);font-weight:400}
+  .plano ul{list-style:none;text-align:left;margin:16px 0 22px;flex:1}
+  .plano li{font-size:.88rem;padding:5px 0 5px 24px;position:relative;color:#3d4756}
+  .plano li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+  .plano.destaque{border:2px solid var(--dourado)}
+  .tag-destaque{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--dourado);color:var(--azul-esc);font-size:.72rem;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:.05em}
+
+  /* catálogo */
+  .abas{display:flex;gap:8px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
+  .aba{padding:9px 22px;border-radius:999px;border:1.5px solid var(--borda);background:#fff;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--cinza)}
+  .aba.ativa{background:var(--azul);border-color:var(--azul);color:#fff}
+  .licao-card{cursor:pointer;transition:.15s}
+  .licao-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(20,40,64,.14)}
+  .licao-card .num{font-size:.75rem;font-weight:700;color:var(--dourado);letter-spacing:.08em;text-transform:uppercase}
+  .licao-card .ref{font-size:.83rem;color:var(--cinza);margin-top:6px}
+  .badge{display:inline-block;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:12px}
+  .badge-gratis{background:#e7f5ec;color:var(--verde)}
+  .badge-premium{background:var(--dourado-claro);color:#8a6d0f}
+
+  /* página da lição */
+  .licao-topo{background:var(--azul-claro);padding:44px 0 36px;border-bottom:1px solid var(--borda)}
+  .migalha{font-size:.82rem;color:var(--cinza);margin-bottom:12px}
+  .licao-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;font-size:.88rem;color:#3d4756}
+  .licao-meta strong{color:var(--azul)}
+  .bloco{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);padding:28px;margin-bottom:20px}
+  .bloco h3{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:1.15rem}
+  .bloco .num-bloco{width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-family:'Segoe UI',sans-serif;flex-shrink:0}
+  .bloco p, .bloco li{font-size:.95rem;color:#3d4756}
+  .bloco ul{margin:8px 0 0 20px}
+  .verdade{background:var(--dourado-claro);border-left:4px solid var(--dourado);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-style:italic;color:#5c4a10}
+
+  /* bloqueio premium */
+  .bloqueio{position:relative;text-align:center;padding:48px 28px;background:linear-gradient(180deg,#fff 0%,var(--azul-claro) 100%);border:1.5px dashed var(--dourado);border-radius:var(--radius)}
+  .bloqueio .cadeado{font-size:2.2rem;margin-bottom:10px}
+  .desfoque{filter:blur(4px);user-select:none;pointer-events:none;opacity:.6}
+
+  /* downloads */
+  .download{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--borda);border-radius:10px;margin-bottom:10px;background:#fff}
+  .download .ext{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff;flex-shrink:0}
+  .ext-pdf{background:#c0392b}.ext-ppt{background:#d35400}.ext-img{background:#2e7d52}.ext-map{background:#6c5ce7}
+  .download .info{flex:1}
+  .download .info b{font-size:.9rem;color:var(--texto)}
+  .download .info span{display:block;font-size:.78rem;color:var(--cinza)}
+
+  /* assistente */
+  .chat-wrap{max-width:760px;margin:0 auto}
+  .chat{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);box-shadow:var(--sombra);overflow:hidden}
+  .chat-cab{background:var(--azul);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:12px}
+  .chat-cab .avatar{width:38px;height:38px;border-radius:50%;background:var(--dourado);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+  .chat-cab small{display:block;font-size:.75rem;color:#c3d2e5}
+  .chat-corpo{height:380px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#f6f8fb}
+  .msg{max-width:82%;padding:12px 16px;border-radius:14px;font-size:.9rem;white-space:pre-line}
+  .msg-user{align-self:flex-end;background:var(--azul);color:#fff;border-bottom-right-radius:4px}
+  .msg-ia{align-self:flex-start;background:#fff;border:1px solid var(--borda);border-bottom-left-radius:4px}
+  .msg-ia .fonte{display:block;margin-top:8px;font-size:.74rem;color:var(--cinza);border-top:1px dashed var(--borda);padding-top:6px}
+  .chat-rodape{display:flex;gap:10px;padding:14px;border-top:1px solid var(--borda);background:#fff}
+  .chat-rodape input{flex:1;padding:11px 14px;border:1.5px solid var(--borda);border-radius:8px;font-size:.92rem;outline:none}
+  .chat-rodape input:focus{border-color:var(--azul)}
+  .sugestoes{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px;background:#fff}
+  .sugestao{font-size:.78rem;padding:6px 13px;border-radius:999px;border:1px solid var(--borda);background:var(--azul-claro);cursor:pointer;color:var(--azul)}
+  .sugestao:hover{background:#dfe9f5}
+  .limite-ia{text-align:center;font-size:.78rem;color:var(--cinza);margin-top:12px}
+
+  /* login */
+  .form-box{max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--borda);border-radius:var(--radius);padding:36px;box-shadow:var(--sombra)}
+  .form-box label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 5px;color:#3d4756}
+  .form-box input{width:100%;padding:11px 14px;border:1.5px solid var(--borda);border-radius:8px;font-size:.95rem;outline:none}
+  .form-box input:focus{border-color:var(--azul)}
+  .form-alt{text-align:center;font-size:.85rem;color:var(--cinza);margin-top:18px}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--borda);border-radius:10px;margin-bottom:10px;padding:16px 20px}
+  summary{font-weight:600;cursor:pointer;color:var(--azul);font-size:.95rem}
+  details p{margin-top:10px;font-size:.9rem;color:var(--cinza)}
+
+  footer{background:var(--azul-esc);color:#aebdd0;padding:44px 0 30px;margin-top:40px}
+  footer .grid{gap:32px}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:12px;font-family:'Segoe UI',sans-serif}
+  footer a{display:block;color:#aebdd0;font-size:.86rem;padding:3px 0}
+  footer a:hover{color:var(--dourado)}
+  .footer-base{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;text-align:center;font-size:.78rem}
+
+  .aviso{background:var(--azul-claro);border:1px solid #cddcee;border-radius:10px;padding:14px 18px;font-size:.85rem;color:#3d5670;margin:20px 0}
+
+  @media(max-width:720px){
+    .hero h1{font-size:1.8rem}
+    .nav-links{display:none}
+    .chat-corpo{height:320px}
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">PROTÓTIPO NAVEGÁVEL — Fase 2 do Projeto EBD Dinâmica · v1.0 · Conteúdo ilustrativo</div>
+
+<header>
+  <div class="container nav">
+    <div class="logo" onclick="ir('home')">EBD <span>Dinâmica</span></div>
+    <nav class="nav-links">
+      <a onclick="ir('home')">Início</a>
+      <a onclick="ir('catalogo')">Lições</a>
+      <a onclick="ir('planos')">Planos</a>
+      <a onclick="ir('assistente')">Assistente IA</a>
+      <a onclick="ir('login')">Entrar</a>
+      <button class="btn btn-dourado btn-sm" onclick="ir('planos')">Assinar</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== HOME ==================== -->
+<div class="pagina" id="pg-home">
+  <div class="hero">
+    <div class="container">
+      <span class="selo">✦ Plataforma para professores da Escola Bíblica Dominical</span>
+      <h1>Conteúdo bíblico para <em>aulas que transformam</em></h1>
+      <p>Toda semana: estudo completo da lição, plano de aula, recursos visuais e um assistente de IA fundamentado no conteúdo — para Adultos, Jovens e Adolescentes.</p>
+      <button class="btn btn-dourado" onclick="ir('catalogo')">Ver lição demonstrativa</button>
+      &nbsp;
+      <button class="btn btn-contorno" style="border-color:#fff;color:#fff" onclick="ir('planos')">Conhecer os planos</button>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h2 class="sec-titulo">Prepare sua aula em minutos, não em horas</h2>
+      <p class="sec-sub">Em poucos minutos você compreende a estrutura da lição, escolhe os recursos e monta uma aula coerente com o tempo, o público e os objetivos.</p>
+      <div class="grid g4">
+        <div class="card"><div class="icone">📖</div><h3>Estudo</h3><p>Explicação bíblica, histórica e doutrinária de cada tópico da lição.</p></div>
+        <div class="card"><div class="icone">🧭</div><h3>Didática</h3><p>Plano de aula por duração, perguntas, dinâmica e aplicação prática.</p></div>
+        <div class="card"><div class="icone">🎨</div><h3>Visual</h3><p>Slides, mapas mentais, infográficos e PDFs prontos para usar.</p></div>
+        <div class="card"><div class="icone">🤖</div><h3>IA</h3><p>Assistente que responde sobre a lição com base em conteúdo revisado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)">
+    <div class="container">
+      <h2 class="sec-titulo">Uma jornada para cada classe</h2>
+      <p class="sec-sub">Aplicações e linguagem adequadas para cada faixa etária.</p>
+      <div class="grid g3">
+        <div class="card classe-card"><h3>Adultos</h3><p class="faixa">Classe de adultos</p><p style="margin-top:10px">Profundidade doutrinária, contexto histórico e aplicações para a vida cristã madura.</p></div>
+        <div class="card classe-card"><h3>Jovens</h3><p class="faixa">18 a 30 anos</p><p style="margin-top:10px">Debates, estudos de caso e aplicações para decisões, vocação e relacionamentos.</p></div>
+        <div class="card classe-card"><h3>Adolescentes</h3><p class="faixa">12 a 17 anos</p><p style="margin-top:10px">Linguagem acessível, dinâmicas participativas e atividades de fixação.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="sec-titulo">Como funciona</h2>
+      <div class="grid g3">
+        <div class="card"><h3>1. Acesse a lição da semana</h3><p>Estudo completo publicado toda semana, organizado por classe e trimestre.</p></div>
+        <div class="card"><h3>2. Monte sua aula</h3><p>Escolha o plano de 30, 45 ou 60 minutos, com perguntas e dinâmica prontas.</p></div>
+        <div class="card"><h3>3. Tire dúvidas com a IA</h3><p>Pergunte sobre contexto, termos e interpretações — respostas com referências.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:34px">
+        <button class="btn btn-primario" onclick="ir('licao')">Ver a prévia gratuita da lição →</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--azul-claro)">
+    <div class="container" style="max-width:760px">
+      <h2 class="sec-titulo">Perguntas frequentes</h2>
+      <details><summary>A plataforma substitui a revista da minha igreja?</summary><p>Não. O EBD Dinâmica é um material complementar e autoral, criado para ajudar o professor a preparar a aula — não reproduz revistas de editoras.</p></details>
+      <details><summary>A IA pode errar? Como vocês garantem a qualidade?</summary><p>O assistente responde apenas com base em conteúdo previamente revisado (Bíblia, doutrina e pedagogia) e indica quando não tem base suficiente para responder.</p></details>
+      <details><summary>Qual é a linha doutrinária?</summary><p>Linha evangélica, pentecostal e arminiana, sempre diferenciando texto bíblico, interpretação e aplicação.</p></details>
+      <details><summary>Posso cancelar quando quiser?</summary><p>Sim. A assinatura é mensal e pode ser cancelada a qualquer momento na sua conta.</p></details>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== CATÁLOGO ==================== -->
+<div class="pagina" id="pg-catalogo">
+  <section>
+    <div class="container">
+      <h2 class="sec-titulo">Lições por classe</h2>
+      <p class="sec-sub">3º Trimestre de 2026 · Tema: <b>A Igreja que Cristo edifica</b> — Estudos em Atos dos Apóstolos</p>
+      <div class="abas">
+        <button class="aba ativa" onclick="aba(this,'Adultos')">Adultos</button>
+        <button class="aba" onclick="aba(this,'Jovens')">Jovens</button>
+        <button class="aba" onclick="aba(this,'Adolescentes')">Adolescentes</button>
+      </div>
+      <div class="grid g3" id="lista-licoes"></div>
+      <div class="aviso">🔓 A <b>Lição 5</b> está aberta como demonstração gratuita. As demais fazem parte do EBD Dinâmica Premium.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== LIÇÃO (PRÉVIA PÚBLICA) ==================== -->
+<div class="pagina" id="pg-licao">
+  <div class="licao-topo">
+    <div class="container">
+      <div class="migalha"><a onclick="ir('home')">Início</a> › <a onclick="ir('catalogo')">Lições</a> › <span id="licao-classe">Adultos</span> › Lição 5</div>
+      <span class="badge badge-gratis">DEMONSTRAÇÃO GRATUITA</span>
+      <h1 style="font-size:1.9rem;margin-top:10px">Lição 5 — A Igreja que Persevera em Oração</h1>
+      <div class="licao-meta">
+        <span><strong>Texto bíblico:</strong> Atos 12.1-17</span>
+        <span><strong>Data:</strong> 02/08/2026</span>
+        <span><strong>Classe:</strong> <span id="licao-classe2">Adultos</span></span>
+        <span><strong>Trimestre:</strong> 3º/2026</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container" style="max-width:820px">
+      <div class="bloco">
+        <h3><span class="num-bloco">1</span> Identificação</h3>
+        <p><b>Texto áureo:</b> “A igreja fazia contínua oração por ele a Deus.” (Atos 12.5)</p>
+        <div class="verdade">Verdade prática: A oração perseverante da igreja move a mão de Deus em meio às crises.</div>
+        <p><b>Objetivos:</b></p>
+        <ul>
+          <li>Compreender o contexto da perseguição sob Herodes Agripa I;</li>
+          <li>Analisar a resposta da igreja diante da prisão de Pedro;</li>
+          <li>Aplicar o princípio da oração coletiva à vida da igreja local.</li>
+        </ul>
+      </div>
+
+      <div class="bloco">
+        <h3><span class="num-bloco">2</span> Visão geral</h3>
+        <p><b>Ideia central:</b> quando a igreja ora unida e com perseverança, Deus age — ainda que de formas que surpreendem a própria igreja.</p>
+        <p style="margin-top:8px"><b>Resultado esperado:</b> o aluno sai da aula desafiado a participar da vida de oração da igreja local durante a semana.</p>
+      </div>
+
+      <div class="bloco">
+        <h3><span class="num-bloco">3</span> Preparação do professor <span class="badge badge-gratis" style="margin:0">PRÉVIA</span></h3>
+        <p><b>Divisão sugerida do tempo (45 min):</b> acolhida e introdução (7), desenvolvimento dos tópicos (25), discussão (8), conclusão e desafio (5).</p>
+        <p style="margin-top:8px"><b>Ponto sensível:</b> por que Tiago foi morto e Pedro foi liberto? Evite respostas simplistas sobre “falta de fé”; trate a soberania de Deus com cuidado pastoral.</p>
+      </div>
+
+      <!-- conteúdo bloqueado -->
+      <div class="bloco desfoque">
+        <h3><span class="num-bloco">4</span> Desenvolvimento dos tópicos</h3>
+        <p>I. O contexto da perseguição de Herodes Agripa I — relação com os judeus, motivação política...</p>
+        <p>II. A prisão de Pedro e a vigília da igreja — o significado de “contínua oração”...</p>
+        <p>III. O livramento e a reação da igreja — a ironia da incredulidade diante da porta...</p>
+      </div>
+
+      <div class="bloqueio">
+        <div class="cadeado">🔒</div>
+        <h3 style="margin-bottom:8px">Continue sua preparação no EBD Dinâmica Premium</h3>
+        <p style="color:var(--cinza);max-width:520px;margin:0 auto 20px;font-size:.92rem">Desbloqueie a explicação completa dos tópicos, contexto histórico, plano de aula por duração, perguntas, dinâmica, slides, PDF, mapa mental e o Assistente IA desta lição.</p>
+        <button class="btn btn-dourado" onclick="ir('planos')">Assinar a partir de R$ 19,90/mês</button>
+        <p style="margin-top:14px;font-size:.82rem"><a onclick="ir('premium')"><u>Já sou assinante — ver versão completa (simulação)</u></a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== LIÇÃO PREMIUM ==================== -->
+<div class="pagina" id="pg-premium">
+  <div class="licao-topo">
+    <div class="container">
+      <div class="migalha"><a onclick="ir('home')">Início</a> › <a onclick="ir('catalogo')">Lições</a> › Adultos › Lição 5</div>
+      <span class="badge badge-premium">ÁREA PREMIUM · SIMULAÇÃO</span>
+      <h1 style="font-size:1.9rem;margin-top:10px">Lição 5 — A Igreja que Persevera em Oração</h1>
+      <div class="licao-meta">
+        <span><strong>Texto bíblico:</strong> Atos 12.1-17</span>
+        <span><strong>Plano de aula:</strong> <select id="duracao" onchange="mudaDuracao()" style="padding:4px 8px;border-radius:6px;border:1px solid var(--borda)"><option>45 minutos</option><option>30 minutos</option><option>60 minutos</option></select></span>
+        <span>⭐ <a href="#" onclick="return favoritar(event)">Salvar nos favoritos</a></span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container" style="max-width:820px">
+
+      <div class="bloco">
+        <h3><span class="num-bloco">4</span> Desenvolvimento dos tópicos</h3>
+        <p><b>I. O contexto da perseguição (Atos 12.1-4)</b></p>
+        <p>Herodes Agripa I, neto de Herodes, o Grande, governou a Judeia entre 41 e 44 d.C. Buscando apoio político dos líderes judeus, moveu perseguição contra a igreja: executou Tiago, irmão de João, e prendeu Pedro durante a Páscoa. O professor deve situar os alunos: não se trata do Herodes do nascimento de Jesus, nem do Herodes do julgamento — um mapa da dinastia herodiana está nos recursos.</p>
+        <p style="margin-top:12px"><b>II. A igreja em contínua oração (Atos 12.5)</b></p>
+        <p>O termo grego <i>ektenōs</i> (“contínua”, “fervorosa”) indica intensidade e persistência — o mesmo usado para a oração de Jesus no Getsêmani (Lc 22.44). A igreja não convocou uma reunião política nem organizou um resgate: reuniu-se para orar. Aplicação: qual é a primeira reação da nossa igreja diante das crises?</p>
+        <p style="margin-top:12px"><b>III. O livramento e a surpresa da igreja (Atos 12.6-17)</b></p>
+        <p>Pedro dormia entre dois soldados — sono que revela confiança (Sl 127.2). O livramento foi sobrenatural, mas a reação da igreja foi humana: Rode reconhece a voz, e os que oravam não creem que a oração foi respondida. O texto une reverência e humor, e permite tratar da nossa própria incredulidade diante das respostas de Deus.</p>
+      </div>
+
+      <div class="bloco">
+        <h3><span class="num-bloco">5</span> Participação e discussão</h3>
+        <p><b>Perguntas para a classe:</b></p>
+        <ul>
+          <li>Por que Deus permitiu a morte de Tiago e livrou Pedro? O que isso ensina sobre soberania e mistério?</li>
+          <li>O que caracteriza uma oração “contínua” na prática da igreja de hoje?</li>
+          <li>Em que situações agimos como os irmãos que duvidaram de Rode?</li>
+        </ul>
+        <p style="margin-top:12px"><b>Dinâmica — “A porta de Rode” (10 min):</b> divida a classe em duplas; cada dupla lista uma oração já respondida da qual quase duvidaram e compartilha com a classe. Encerre ligando os relatos a Atos 12.16.</p>
+      </div>
+
+      <div class="bloco">
+        <h3><span class="num-bloco">6</span> Recursos para download</h3>
+        <div class="download"><span class="ext ext-ppt">PPT</span><div class="info"><b>Slides da Lição 5</b><span>18 slides · editável · 4,2 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
+        <div class="download"><span class="ext ext-pdf">PDF</span><div class="info"><b>Estudo completo em PDF</b><span>12 páginas · 1,8 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
+        <div class="download"><span class="ext ext-map">MAPA</span><div class="info"><b>Mapa mental da lição</b><span>PNG · 0,6 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
+        <div class="download"><span class="ext ext-img">IMG</span><div class="info"><b>Linha do tempo da dinastia herodiana</b><span>PNG · 0,9 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
+      </div>
+
+      <div class="bloco">
+        <h3><span class="num-bloco">7</span> Conclusão e desafio da semana</h3>
+        <p><b>Síntese:</b> a oração perseverante não controla os resultados, mas coloca a igreja no centro da ação de Deus.</p>
+        <p style="margin-top:8px"><b>Desafio:</b> participar de pelo menos um momento de oração coletiva da igreja nesta semana e registrar um pedido para acompanhar como classe.</p>
+      </div>
+
+      <div class="bloco" style="border:2px solid var(--azul);text-align:center">
+        <h3 style="justify-content:center"><span class="num-bloco">8</span> Assistente EBD Dinâmica</h3>
+        <p>Tire dúvidas sobre esta lição com respostas fundamentadas no material revisado.</p>
+        <button class="btn btn-primario" style="margin-top:14px" onclick="ir('assistente')">Abrir o Assistente desta lição →</button>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ==================== ASSISTENTE ==================== -->
+<div class="pagina" id="pg-assistente">
+  <section>
+    <div class="container chat-wrap">
+      <h2 class="sec-titulo">Assistente EBD Dinâmica</h2>
+      <p class="sec-sub">Demonstração · Respostas fundamentadas na Lição 5 e na base autorizada da plataforma.</p>
+      <div class="chat">
+        <div class="chat-cab">
+          <div class="avatar">🤖</div>
+          <div><b>Assistente EBD Dinâmica</b><small>Contexto: Lição 5 — A Igreja que Persevera em Oração (Atos 12)</small></div>
+        </div>
+        <div class="chat-corpo" id="chat-corpo">
+          <div class="msg msg-ia">A paz do Senhor, professor! Sou o Assistente EBD Dinâmica. Posso explicar tópicos da lição, sugerir aplicações por faixa etária e ajudar no plano de aula. Como posso ajudar na sua preparação?</div>
+        </div>
+        <div class="sugestoes">
+          <span class="sugestao" onclick="perguntar(this.textContent)">Quem foi Herodes Agripa I?</span>
+          <span class="sugestao" onclick="perguntar(this.textContent)">Como adaptar essa lição para adolescentes?</span>
+          <span class="sugestao" onclick="perguntar(this.textContent)">Por que Tiago morreu e Pedro foi liberto?</span>
+          <span class="sugestao" onclick="perguntar(this.textContent)">Sugira uma introdução de 5 minutos</span>
+        </div>
+        <div class="chat-rodape">
+          <input id="chat-input" placeholder="Pergunte sobre a lição..." onkeydown="if(event.key==='Enter')enviar()">
+          <button class="btn btn-primario" onclick="enviar()">Enviar</button>
+        </div>
+      </div>
+      <p class="limite-ia">Demonstração: <b id="creditos">3</b> pergunta(s) restante(s) · Assinantes possuem limites ampliados conforme o plano.</p>
+      <div class="aviso" style="max-width:760px;margin:20px auto">ℹ️ O Assistente é um apoio ao professor — não substitui a Bíblia, o estudo pessoal, a oração nem a orientação pastoral. Respostas indicam referências e declaram incerteza quando a base não é suficiente.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PLANOS ==================== -->
+<div class="pagina" id="pg-planos">
+  <section>
+    <div class="container">
+      <h2 class="sec-titulo">Planos EBD Dinâmica Premium</h2>
+      <p class="sec-sub">Preços de referência para validação — plano fundador será anunciado no lançamento.</p>
+      <div class="grid g4">
+        <div class="card plano">
+          <h3>Professor — 1 classe</h3>
+          <div class="preco">R$ 19,90<small>/mês</small></div>
+          <ul><li>1 classe à sua escolha</li><li>Lições completas da semana</li><li>Todos os downloads</li><li>Limite básico de IA</li></ul>
+          <button class="btn btn-contorno" onclick="ir('login')">Começar</button>
+        </div>
+        <div class="card plano destaque">
+          <span class="tag-destaque">MAIS COMPLETO</span>
+          <h3>Professor completo</h3>
+          <div class="preco">R$ 29,90<small>/mês</small></div>
+          <ul><li>Adultos, Jovens e Adolescentes</li><li>Histórico completo de lições</li><li>Todos os downloads</li><li>Limite ampliado de IA</li></ul>
+          <button class="btn btn-dourado" onclick="ir('login')">Assinar agora</button>
+        </div>
+        <div class="card plano">
+          <h3>Igreja — até 5 usuários</h3>
+          <div class="preco">R$ 59,90<small>/mês</small></div>
+          <ul><li>Gestão coletiva</li><li>Todas as classes</li><li>Limite compartilhado de IA</li><li>Suporte prioritário</li></ul>
+          <button class="btn btn-contorno" onclick="ir('login')">Falar com a equipe</button>
+        </div>
+        <div class="card plano">
+          <h3>Igreja — até 10 usuários</h3>
+          <div class="preco">R$ 99,90<small>/mês</small></div>
+          <ul><li>Acesso ampliado</li><li>Gestão institucional</li><li>Todas as classes</li><li>Limite compartilhado de IA</li></ul>
+          <button class="btn btn-contorno" onclick="ir('login')">Falar com a equipe</button>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:26px;font-size:.88rem;color:var(--cinza)">Plano anual com desconto equivalente a ~2 meses · Cancele quando quiser</p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== LOGIN ==================== -->
+<div class="pagina" id="pg-login">
+  <section>
+    <div class="container">
+      <div class="form-box">
+        <h2 style="text-align:center;margin-bottom:6px">Entrar</h2>
+        <p style="text-align:center;font-size:.88rem;color:var(--cinza)">Acesse sua conta EBD Dinâmica</p>
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com">
+        <label>Senha</label>
+        <input type="password" placeholder="••••••••">
+        <button class="btn btn-primario" style="width:100%;margin-top:22px" onclick="alert('Protótipo: login simulado.');ir('premium')">Entrar</button>
+        <p class="form-alt"><a href="#" onclick="alert('Protótipo: fluxo de recuperação de senha.');return false"><u>Esqueci minha senha</u></a></p>
+        <p class="form-alt">Ainda não tem conta? <a href="#" onclick="alert('Protótipo: fluxo de cadastro.');return false"><b><u>Cadastre-se grátis</u></b></a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="grid g4">
+      <div>
+        <div class="logo" style="color:#fff">EBD <span>Dinâmica</span></div>
+        <p style="font-size:.85rem;margin-top:10px">Plataforma de preparação e apoio ao professor da Escola Bíblica Dominical.</p>
+      </div>
+      <div><h4>Plataforma</h4><a onclick="ir('catalogo')">Lições</a><a onclick="ir('planos')">Planos</a><a onclick="ir('assistente')">Assistente IA</a></div>
+      <div><h4>Conteúdo</h4><a href="#" onclick="return false">Artigos para professores</a><a href="#" onclick="return false">Declaração doutrinária</a><a href="#" onclick="return false">Perguntas frequentes</a></div>
+      <div><h4>Legal</h4><a href="#" onclick="return false">Termos de uso</a><a href="#" onclick="return false">Privacidade</a><a href="#" onclick="return false">Direitos autorais</a></div>
+    </div>
+    <div class="footer-base">© 2026 EBD Dinâmica · Protótipo navegável — conteúdo ilustrativo, sujeito a revisão bíblica, doutrinária e pedagógica.</div>
+  </div>
+</footer>
+
+<script>
+/* navegação */
+function ir(p){
+  document.querySelectorAll('.pagina').forEach(x=>x.classList.remove('ativa'));
+  document.getElementById('pg-'+p).classList.add('ativa');
+  window.scrollTo({top:0});
+}
+
+/* catálogo */
+const licoes = {
+  Adultos:[
+    {n:1,t:'O Pentecostes e o nascimento da Igreja',r:'Atos 2.1-13'},
+    {n:2,t:'As marcas da primeira comunidade cristã',r:'Atos 2.42-47'},
+    {n:3,t:'Coragem para testemunhar',r:'Atos 4.1-22'},
+    {n:4,t:'Integridade na vida da Igreja',r:'Atos 5.1-11'},
+    {n:5,t:'A Igreja que Persevera em Oração',r:'Atos 12.1-17',gratis:true},
+    {n:6,t:'O Evangelho rompe fronteiras',r:'Atos 10.34-48'},
+  ],
+  Jovens:[
+    {n:1,t:'Cheios do Espírito, cheios de propósito',r:'Atos 2.1-21'},
+    {n:2,t:'Comunidade de verdade em tempos de conexões rasas',r:'Atos 2.42-47'},
+    {n:3,t:'Fé com coragem: falar de Jesus sem vergonha',r:'Atos 4.13-31'},
+    {n:4,t:'Autenticidade: o perigo da fé de fachada',r:'Atos 5.1-11'},
+    {n:5,t:'Quando a oração é o nosso plano A',r:'Atos 12.1-17',gratis:true},
+    {n:6,t:'Um Evangelho sem preconceitos',r:'Atos 10.34-48'},
+  ],
+  Adolescentes:[
+    {n:1,t:'O dia em que tudo começou',r:'Atos 2.1-13'},
+    {n:2,t:'Amigos de verdade, igreja de verdade',r:'Atos 2.42-47'},
+    {n:3,t:'Sem medo de falar de Jesus',r:'Atos 4.13-22'},
+    {n:4,t:'Mentira tem perna curta',r:'Atos 5.1-11'},
+    {n:5,t:'A oração que abriu portas (literalmente!)',r:'Atos 12.1-17',gratis:true},
+    {n:6,t:'Jesus é para todo mundo',r:'Atos 10.34-48'},
+  ]
+};
+let classeAtual='Adultos';
+function renderLicoes(){
+  const el=document.getElementById('lista-licoes');
+  el.innerHTML=licoes[classeAtual].map(l=>`
+    <div class="card licao-card" onclick="abrirLicao(${l.n})">
+      <div class="num">Lição ${l.n}</div>
+      <h3 style="margin-top:6px">${l.t}</h3>
+      <div class="ref">📖 ${l.r}</div>
+      <span class="badge ${l.gratis?'badge-gratis':'badge-premium'}">${l.gratis?'DEMONSTRAÇÃO GRATUITA':'PREMIUM'}</span>
+    </div>`).join('');
+}
+function aba(btn,c){
+  document.querySelectorAll('.aba').forEach(a=>a.classList.remove('ativa'));
+  btn.classList.add('ativa');classeAtual=c;renderLicoes();
+}
+function abrirLicao(n){
+  document.getElementById('licao-classe').textContent=classeAtual;
+  document.getElementById('licao-classe2').textContent=classeAtual;
+  if(n===5){ir('licao')}else{alert('Protótipo: apenas a Lição 5 está disponível como demonstração.\nAs demais fariam parte da área premium.')}
+}
+renderLicoes();
+
+/* premium */
+function mudaDuracao(){alert('Protótipo: o plano de aula seria reorganizado para '+document.getElementById('duracao').value+'.')}
+function favoritar(e){e.preventDefault();alert('Protótipo: lição salva nos favoritos.');return false}
+
+/* assistente */
+let creditos=3;
+const respostas={
+  'herodes':'Herodes Agripa I foi neto de Herodes, o Grande, e governou a Judeia entre 41 e 44 d.C. Buscando o favor dos líderes judeus, perseguiu a igreja: mandou matar Tiago, irmão de João, e prendeu Pedro (At 12.1-4). Não confunda com Herodes Antipas (julgamento de Jesus) nem com Herodes, o Grande (nascimento de Jesus).\n\n📚 Fonte: Estudo da Lição 5, tópico I · At 12.1-4',
+  'adolescentes':'Para adolescentes, sugiro:\n1. Abrir com a cena da porta: Rode fica tão feliz que esquece de abrir a porta para Pedro — humor que prende a atenção;\n2. Trocar termos como "soberania" por "Deus está no controle mesmo quando não entendemos";\n3. Usar a dinâmica "A porta de Rode" adaptada: cada um escreve num papel uma oração respondida que quase não acreditou.\n\n📚 Fonte: Aplicações por faixa etária, Lição 5',
+  'tiago':'A lição orienta a tratar essa pergunta com cuidado pastoral. O texto não explica por que Tiago morreu e Pedro foi liberto — ambos eram fiéis, e a igreja orava. A resposta honesta une dois princípios: Deus é soberano (Dn 4.35) e Seus caminhos nem sempre são revelados (Dt 29.29). Evite associar o desfecho à "quantidade de fé" de cada um.\n\n📚 Fonte: Estudo da Lição 5, ponto sensível · tópico III',
+  'introdução':'Introdução sugerida (5 min):\nPergunte à classe: "Se a igreja marcasse uma vigília de oração de emergência hoje à noite, quantos de nós iriam?" Deixe 2 ou 3 responderem. Então apresente a cena: um apóstolo morto, outro preso, e uma igreja pequena que só tinha uma arma — a oração. Conclua: "Hoje veremos o que aconteceu quando essa igreja resolveu orar sem desistir."\n\n📚 Fonte: Plano de aula da Lição 5 (45 min)'
+};
+function responder(p){
+  const q=p.toLowerCase();
+  if(q.includes('herodes'))return respostas['herodes'];
+  if(q.includes('adolescente'))return respostas['adolescentes'];
+  if(q.includes('tiago')||q.includes('morreu')||q.includes('liberto'))return respostas['tiago'];
+  if(q.includes('introdução')||q.includes('introducao')||q.includes('5 minutos'))return respostas['introdução'];
+  return 'Esta é uma demonstração do protótipo, com respostas preparadas para as perguntas sugeridas abaixo do chat. Na plataforma real, eu responderia com base na Lição 5 e na base autorizada — e indicaria quando não houvesse base suficiente para responder.';
+}
+function perguntar(t){document.getElementById('chat-input').value=t;enviar()}
+function enviar(){
+  const inp=document.getElementById('chat-input');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  if(creditos<=0){alert('Demonstração: limite de perguntas atingido.\nAssine para ampliar seu limite mensal de IA.');ir('planos');return}
+  const corpo=document.getElementById('chat-corpo');
+  corpo.insertAdjacentHTML('beforeend','<div class="msg msg-user"></div>');
+  corpo.lastElementChild.textContent=txt;
+  inp.value='';
+  creditos--;document.getElementById('creditos').textContent=creditos;
+  corpo.insertAdjacentHTML('beforeend','<div class="msg msg-ia">…</div>');
+  const bolha=corpo.lastElementChild;
+  corpo.scrollTop=corpo.scrollHeight;
+  setTimeout(()=>{bolha.textContent=responder(txt);corpo.scrollTop=corpo.scrollHeight},700);
+}
+
+ir('home');
+</script>
+</body>
+</html>
