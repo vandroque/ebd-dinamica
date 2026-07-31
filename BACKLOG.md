@@ -79,7 +79,7 @@ Derivado do Documento-Base v1.0 (julho/2026). Prioridade: P1 = essencial para o 
 | # | Item | Prioridade | Status |
 |---|------|-----------|--------|
 | 4.1 | Produzir 4 lições completas seguindo o modelo editorial | P1 | ⬜ |
-| 4.2 | Produzir 1 lição demonstrativa gratuita | P1 | ⬜ |
+| 4.2 | Produzir 1 lição demonstrativa gratuita (licoes/licao-05: estudo docx/pdf + slides pptx) | P1 | ✅ |
 | 4.3 | Revisão bíblica, doutrinária, pedagógica, ortográfica e autoral de cada lição | P1 | ⬜ |
 | 4.4 | Inserir arquivos revisados na base da IA e testar perguntas críticas | P1 | ⬜ |
 
