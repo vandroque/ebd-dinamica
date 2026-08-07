@@ -10,8 +10,8 @@ Derivado do Documento-Base v1.0 (julho/2026). Prioridade: P1 = essencial para o 
 
 | # | Item | Prioridade | Responsável | Status |
 |---|------|-----------|-------------|--------|
-| 1.1 | Definir classe e trimestre do piloto (decisão: iniciar com as três classes) | P1 | Vanderlei | 🔄 |
-| 1.2 | Definir revista/linha temática de referência | P1 | Vanderlei | ⬜ |
+| 1.1 | Definir o recorte do piloto (recomendação atual: iniciar com Adultos e expandir após validação) | P1 | Vanderlei | 🔄 |
+| 1.2 | Referências curriculares definidas para o 3º trimestre de 2026: revistas de Adultos, Jovens e Adolescentes, mantidas apenas como pesquisa interna em `Materiais/` | P1 | Vanderlei | ✅ |
 | 1.3 | Redigir declaração doutrinária oficial (evangélica, pentecostal, arminiana) | P1 | Vanderlei | ⬜ |
 | 1.4 | Mapear materiais próprios × materiais que exigem autorização | P1 | Conteúdo/Jurídico | ⬜ |
 | 1.5 | Aprovar modelo editorial padrão da lição (ver MODELO-EDITORIAL.md) | P1 | Vanderlei | 🔄 |
@@ -22,7 +22,7 @@ Derivado do Documento-Base v1.0 (julho/2026). Prioridade: P1 = essencial para o 
 
 | # | Item | Prioridade | Responsável | Status |
 |---|------|-----------|-------------|--------|
-| 2.1 | Protótipo navegável: home, lição, premium, IA (prototipo.html) | P1 | Produto | ✅ |
+| 2.1 | Protótipo navegável: home, lição, premium, IA e biblioteca administrativa de materiais (`prototipo.html`) | P1 | Produto | ✅ |
 | 2.2 | Validar protótipo com 3–5 professores | P1 | Produto | ⬜ |
 | 2.3 | Ajustar protótipo com base no feedback | P2 | Produto | ⬜ |
 
@@ -79,7 +79,7 @@ Derivado do Documento-Base v1.0 (julho/2026). Prioridade: P1 = essencial para o 
 | # | Item | Prioridade | Status |
 |---|------|-----------|--------|
 | 4.1 | Produzir 4 lições completas seguindo o modelo editorial | P1 | ⬜ |
-| 4.2 | Produzir 1 lição demonstrativa gratuita (licoes/licao-05: estudo docx/pdf + slides pptx) | P1 | ✅ |
+| 4.2 | Concluir 1 lição demonstrativa gratuita (estudo DOCX/PDF e slides existentes; mapa mental e adequação dos slides ao mínimo editorial pendentes) | P1 | 🔄 |
 | 4.3 | Revisão bíblica, doutrinária, pedagógica, ortográfica e autoral de cada lição | P1 | ⬜ |
 | 4.4 | Inserir arquivos revisados na base da IA e testar perguntas críticas | P1 | ⬜ |
 

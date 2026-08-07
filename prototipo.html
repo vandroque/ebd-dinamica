@@ -10,9 +10,9 @@
     --dourado:#c9a227; --dourado-claro:#f7f0da;
     --texto:#2b2f36; --cinza:#6b7280; --borda:#e3e8ef;
     --verde:#2e7d52; --branco:#fff;
-    --radius:12px; --sombra:0 4px 16px rgba(20,40,64,.08);
+    --radius:8px; --sombra:0 4px 16px rgba(20,40,64,.08);
   }
-  *{margin:0;padding:0;box-sizing:border-box}
+  *{margin:0;padding:0;box-sizing:border-box;letter-spacing:0}
   body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--texto);background:#fafbfd;line-height:1.6}
   h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;color:var(--azul);line-height:1.25}
   a{color:var(--azul);text-decoration:none}
@@ -24,11 +24,12 @@
   /* header */
   header{background:var(--branco);border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:50}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--azul);cursor:pointer}
+  .logo{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--azul)}
   .logo span{color:var(--dourado)}
-  .nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
   .nav-links a{font-size:.92rem;font-weight:500;color:#3d4756}
   .nav-links a:hover{color:var(--azul)}
+  .menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--borda);border-radius:8px;background:#fff;color:var(--azul);font-size:1.35rem;cursor:pointer}
   .btn{display:inline-block;padding:10px 22px;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:.15s}
   .btn-primario{background:var(--azul);color:#fff}
   .btn-primario:hover{background:var(--azul-esc)}
@@ -36,6 +37,9 @@
   .btn-dourado:hover{filter:brightness(1.07)}
   .btn-contorno{background:transparent;border:1.5px solid var(--azul);color:var(--azul)}
   .btn-sm{padding:6px 14px;font-size:.85rem}
+  .btn[aria-disabled="true"]{cursor:not-allowed;opacity:.55;pointer-events:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e2b93b;outline-offset:3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   /* páginas */
   .pagina{display:none}
@@ -43,11 +47,15 @@
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
   /* hero */
-  .hero{background:linear-gradient(135deg,var(--azul-esc) 0%,var(--azul) 60%,#2c5282 100%);color:#fff;padding:72px 0 84px;text-align:center}
-  .hero h1{color:#fff;font-size:2.5rem;max-width:760px;margin:0 auto 18px}
-  .hero h1 em{color:var(--dourado);font-style:normal}
-  .hero p{max-width:640px;margin:0 auto 30px;font-size:1.12rem;color:#dbe4f0}
-  .hero .selo{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 16px;border-radius:999px;font-size:.82rem;margin-bottom:22px;letter-spacing:.04em}
+  .hero{position:relative;background:url('assets/hero-preparacao-ebd.png') center/cover no-repeat;color:#fff;padding:68px 0 76px;min-height:480px;display:flex;align-items:center}
+  .hero::before{content:"";position:absolute;inset:0;background:rgba(10,24,39,.7)}
+  .hero .container{position:relative;width:100%}
+  .hero-conteudo{max-width:620px}
+  .hero h1{color:#fff;font-size:3rem;margin-bottom:10px}
+  .hero .chamada{font-family:Georgia,'Times New Roman',serif;font-size:1.55rem;font-weight:700;color:#f2cc55;margin-bottom:16px}
+  .hero p{max-width:610px;margin:0 0 28px;font-size:1.08rem;color:#f0f4f8}
+  .hero .selo{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:5px 14px;border-radius:999px;font-size:.82rem;margin-bottom:18px}
+  .hero-acoes{display:flex;gap:12px;flex-wrap:wrap}
 
   section{padding:56px 0}
   .sec-titulo{text-align:center;margin-bottom:8px;font-size:1.8rem}
@@ -73,7 +81,7 @@
   .plano .preco small{font-size:.85rem;color:var(--cinza);font-weight:400}
   .plano ul{list-style:none;text-align:left;margin:16px 0 22px;flex:1}
   .plano li{font-size:.88rem;padding:5px 0 5px 24px;position:relative;color:#3d4756}
-  .plano li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+  .plano li::before{content:"";position:absolute;left:4px;top:7px;width:6px;height:11px;border-right:2px solid var(--verde);border-bottom:2px solid var(--verde);transform:rotate(45deg)}
   .plano.destaque{border:2px solid var(--dourado)}
   .tag-destaque{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--dourado);color:var(--azul-esc);font-size:.72rem;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:.05em}
 
@@ -81,7 +89,7 @@
   .abas{display:flex;gap:8px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
   .aba{padding:9px 22px;border-radius:999px;border:1.5px solid var(--borda);background:#fff;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--cinza)}
   .aba.ativa{background:var(--azul);border-color:var(--azul);color:#fff}
-  .licao-card{cursor:pointer;transition:.15s}
+  .licao-card{width:100%;cursor:pointer;transition:.15s;text-align:left;font:inherit;color:inherit}
   .licao-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(20,40,64,.14)}
   .licao-card .num{font-size:.75rem;font-weight:700;color:var(--dourado);letter-spacing:.08em;text-transform:uppercase}
   .licao-card .ref{font-size:.83rem;color:var(--cinza);margin-top:6px}
@@ -129,7 +137,7 @@
   .chat-rodape input{flex:1;padding:11px 14px;border:1.5px solid var(--borda);border-radius:8px;font-size:.92rem;outline:none}
   .chat-rodape input:focus{border-color:var(--azul)}
   .sugestoes{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px;background:#fff}
-  .sugestao{font-size:.78rem;padding:6px 13px;border-radius:999px;border:1px solid var(--borda);background:var(--azul-claro);cursor:pointer;color:var(--azul)}
+  .sugestao{font:inherit;font-size:.78rem;padding:6px 13px;border-radius:999px;border:1px solid var(--borda);background:var(--azul-claro);cursor:pointer;color:var(--azul)}
   .sugestao:hover{background:#dfe9f5}
   .limite-ia{text-align:center;font-size:.78rem;color:var(--cinza);margin-top:12px}
 
@@ -140,6 +148,55 @@
   .form-box input:focus{border-color:var(--azul)}
   .form-alt{text-align:center;font-size:.85rem;color:var(--cinza);margin-top:18px}
 
+  /* administração */
+  .admin-topo{background:#fff;border-bottom:1px solid var(--borda);padding:36px 0 30px}
+  .admin-topo .container{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .admin-topo p{color:var(--cinza);font-size:.92rem;max-width:620px;margin-top:6px}
+  .admin-selo{display:inline-flex;align-items:center;gap:7px;background:#e7f5ec;color:var(--verde);padding:6px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+  .admin-resumo{display:flex;gap:24px;flex-wrap:wrap}
+  .admin-indicador b{display:block;color:var(--azul);font-size:1.35rem}
+  .admin-indicador span{display:block;color:var(--cinza);font-size:.76rem}
+  .admin-grid{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:34px;align-items:start}
+  .admin-form{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);padding:24px;box-shadow:var(--sombra)}
+  .admin-form h3,.biblioteca-cab h3{font-size:1.12rem;margin-bottom:4px}
+  .admin-form .apoio,.biblioteca-cab p{font-size:.82rem;color:var(--cinza)}
+  .campo{margin-top:16px}
+  .campo label,.campo .campo-label{display:block;font-size:.82rem;font-weight:700;color:#3d4756;margin-bottom:5px}
+  .campo input[type="text"],.campo select{width:100%;padding:10px 12px;border:1.5px solid var(--borda);border-radius:8px;background:#fff;color:var(--texto);font:inherit;font-size:.9rem}
+  .campo-duplo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .segmentado{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--borda);border-radius:8px;overflow:hidden}
+  .segmentado label{position:relative;margin:0;text-align:center;padding:8px 5px;background:#fff;border-right:1px solid var(--borda);cursor:pointer;font-size:.78rem;font-weight:600;color:var(--cinza)}
+  .segmentado label:last-child{border-right:0}
+  .segmentado input{position:absolute;opacity:0;pointer-events:none}
+  .segmentado label:has(input:checked){background:var(--azul);color:#fff}
+  .upload-drop{display:flex;min-height:126px;align-items:center;justify-content:center;text-align:center;border:1.5px dashed #9aabc0;border-radius:8px;background:#f7f9fc;color:var(--azul);cursor:pointer;padding:18px;transition:.15s}
+  .upload-drop.ativa{border-color:var(--dourado);background:var(--dourado-claro)}
+  .upload-drop b{display:block;font-size:.9rem}
+  .upload-drop span{display:block;color:var(--cinza);font-size:.76rem;margin-top:3px}
+  .fila-arquivos{display:grid;gap:7px;margin-top:10px}
+  .fila-item{display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--azul-claro);border-radius:6px;font-size:.78rem}
+  .fila-item span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .aceite{display:flex;align-items:flex-start;gap:8px;margin:16px 0;font-size:.78rem;color:#3d4756}
+  .aceite input{margin-top:3px}
+  .biblioteca-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .filtro-admin{padding:8px 10px;border:1px solid var(--borda);border-radius:8px;background:#fff;color:var(--texto)}
+  .arquivo-lista{border-top:1px solid var(--borda)}
+  .arquivo-row{display:grid;grid-template-columns:44px minmax(0,1fr) 110px 98px 78px;gap:12px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--borda)}
+  .arquivo-ext{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--azul);color:#fff;font-size:.65rem;font-weight:800}
+  .arquivo-nome{min-width:0}
+  .arquivo-nome b{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .arquivo-nome span{display:block;color:var(--cinza);font-size:.74rem;margin-top:2px}
+  .arquivo-tipo{color:var(--cinza);font-size:.76rem}
+  .status-admin{display:inline-flex;justify-content:center;padding:4px 8px;border-radius:999px;font-size:.68rem;font-weight:700}
+  .status-publicado{background:#e7f5ec;color:var(--verde)}
+  .status-rascunho{background:var(--dourado-claro);color:#7d620d}
+  .status-pendente{background:#f1f3f5;color:#667085}
+  .icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--borda);border-radius:8px;background:#fff;color:#9f2d3b;cursor:pointer;font-size:1.15rem}
+  .icon-btn.neutro{color:var(--azul)}
+  .arquivo-acoes{display:flex;justify-content:flex-end;gap:6px}
+  .admin-vazio{padding:34px 0;color:var(--cinza);text-align:center;font-size:.88rem}
+  .admin-feedback{min-height:20px;margin-top:10px;color:var(--verde);font-size:.8rem;font-weight:600}
+
   /* faq */
   details{background:#fff;border:1px solid var(--borda);border-radius:10px;margin-bottom:10px;padding:16px 20px}
   summary{font-weight:600;cursor:pointer;color:var(--azul);font-size:.95rem}
@@ -148,17 +205,36 @@
   footer{background:var(--azul-esc);color:#aebdd0;padding:44px 0 30px;margin-top:40px}
   footer .grid{gap:32px}
   footer h4{color:#fff;font-size:.95rem;margin-bottom:12px;font-family:'Segoe UI',sans-serif}
-  footer a{display:block;color:#aebdd0;font-size:.86rem;padding:3px 0}
+  footer a,footer .footer-pendente{display:block;color:#aebdd0;font-size:.86rem;padding:3px 0}
+  footer .footer-pendente{opacity:.7}
   footer a:hover{color:var(--dourado)}
   .footer-base{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;text-align:center;font-size:.78rem}
 
   .aviso{background:var(--azul-claro);border:1px solid #cddcee;border-radius:10px;padding:14px 18px;font-size:.85rem;color:#3d5670;margin:20px 0}
 
   @media(max-width:720px){
-    .hero h1{font-size:1.8rem}
-    .nav-links{display:none}
+    .proto-bar{padding:5px 12px}
+    .nav{position:relative}
+    .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+    .nav-links{display:none;position:absolute;top:64px;left:0;right:0;padding:14px 20px;background:#fff;border:1px solid var(--borda);box-shadow:var(--sombra);align-items:stretch;flex-direction:column;gap:4px}
+    .nav-links.aberta{display:flex}
+    .nav-links a{padding:10px 4px}
+    .hero{min-height:510px;background-position:64% center;padding:54px 0 62px}
+    .hero h1{font-size:2.25rem}
+    .hero .chamada{font-size:1.3rem}
+    .hero-acoes .btn{width:100%;text-align:center}
+    .download{align-items:flex-start;flex-wrap:wrap}
+    .download .info{min-width:calc(100% - 60px)}
+    .download .btn{margin-left:56px}
     .chat-corpo{height:320px}
+    .admin-grid{grid-template-columns:1fr}
+    .admin-topo .container{align-items:flex-start}
+    .admin-resumo{width:100%;justify-content:space-between;gap:12px}
+    .campo-duplo{grid-template-columns:1fr}
+    .arquivo-row{grid-template-columns:42px minmax(0,1fr) 86px 74px;gap:9px}
+    .arquivo-tipo{display:none}
   }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -167,28 +243,35 @@
 
 <header>
   <div class="container nav">
-    <div class="logo" onclick="ir('home')">EBD <span>Dinâmica</span></div>
-    <nav class="nav-links">
-      <a onclick="ir('home')">Início</a>
-      <a onclick="ir('catalogo')">Lições</a>
-      <a onclick="ir('planos')">Planos</a>
-      <a onclick="ir('assistente')">Assistente IA</a>
-      <a onclick="ir('login')">Entrar</a>
-      <button class="btn btn-dourado btn-sm" onclick="ir('planos')">Assinar</button>
+    <a class="logo" href="#home" onclick="return ir('home')" aria-label="EBD Dinâmica — início">EBD <span>Dinâmica</span></a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+    <nav class="nav-links" id="menu-principal" aria-label="Navegação principal">
+      <a href="#home" data-page="home" onclick="return ir('home')">Início</a>
+      <a href="#catalogo" data-page="catalogo" onclick="return ir('catalogo')">Lições</a>
+      <a href="#planos" data-page="planos" onclick="return ir('planos')">Planos</a>
+      <a href="#assistente" data-page="assistente" onclick="return ir('assistente')">Assistente IA</a>
+      <a href="#admin" data-page="admin" onclick="return ir('admin')">Admin</a>
+      <a href="#login" data-page="login" onclick="return ir('login')">Entrar</a>
+      <a class="btn btn-dourado btn-sm" href="#planos" onclick="return ir('planos')">Assinar</a>
     </nav>
   </div>
 </header>
 
+<main id="conteudo">
 <!-- ==================== HOME ==================== -->
 <div class="pagina" id="pg-home">
   <div class="hero">
     <div class="container">
-      <span class="selo">✦ Plataforma para professores da Escola Bíblica Dominical</span>
-      <h1>Conteúdo bíblico para <em>aulas que transformam</em></h1>
-      <p>Toda semana: estudo completo da lição, plano de aula, recursos visuais e um assistente de IA fundamentado no conteúdo — para Adultos, Jovens e Adolescentes.</p>
-      <button class="btn btn-dourado" onclick="ir('catalogo')">Ver lição demonstrativa</button>
-      &nbsp;
-      <button class="btn btn-contorno" style="border-color:#fff;color:#fff" onclick="ir('planos')">Conhecer os planos</button>
+      <div class="hero-conteudo">
+        <span class="selo">Plataforma para professores da Escola Bíblica Dominical</span>
+        <h1>EBD Dinâmica</h1>
+        <div class="chamada">Conteúdo bíblico para aulas que transformam</div>
+        <p>Toda semana: estudo completo da lição, plano de aula, recursos visuais e um assistente de IA fundamentado no conteúdo — para Adultos, Jovens e Adolescentes.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-dourado" href="#catalogo" onclick="return ir('catalogo')">Ver lição demonstrativa</a>
+          <a class="btn btn-contorno" style="border-color:#fff;color:#fff" href="#planos" onclick="return ir('planos')">Conhecer os planos</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -200,7 +283,7 @@
         <div class="card"><div class="icone">📖</div><h3>Estudo</h3><p>Explicação bíblica, histórica e doutrinária de cada tópico da lição.</p></div>
         <div class="card"><div class="icone">🧭</div><h3>Didática</h3><p>Plano de aula por duração, perguntas, dinâmica e aplicação prática.</p></div>
         <div class="card"><div class="icone">🎨</div><h3>Visual</h3><p>Slides, mapas mentais, infográficos e PDFs prontos para usar.</p></div>
-        <div class="card"><div class="icone">🤖</div><h3>IA</h3><p>Assistente que responde sobre a lição com base em conteúdo revisado.</p></div>
+        <div class="card"><div class="icone">🤖</div><h3>IA</h3><p>Assistente planejado para responder sobre a lição com base em conteúdo revisado.</p></div>
       </div>
     </div>
   </section>
@@ -235,7 +318,7 @@
     <div class="container" style="max-width:760px">
       <h2 class="sec-titulo">Perguntas frequentes</h2>
       <details><summary>A plataforma substitui a revista da minha igreja?</summary><p>Não. O EBD Dinâmica é um material complementar e autoral, criado para ajudar o professor a preparar a aula — não reproduz revistas de editoras.</p></details>
-      <details><summary>A IA pode errar? Como vocês garantem a qualidade?</summary><p>O assistente responde apenas com base em conteúdo previamente revisado (Bíblia, doutrina e pedagogia) e indica quando não tem base suficiente para responder.</p></details>
+      <details><summary>A IA pode errar? Como vocês garantem a qualidade?</summary><p>No produto, o assistente será limitado a conteúdo previamente revisado (Bíblia, doutrina e pedagogia) e deverá indicar quando não houver base suficiente para responder.</p></details>
       <details><summary>Qual é a linha doutrinária?</summary><p>Linha evangélica, pentecostal e arminiana, sempre diferenciando texto bíblico, interpretação e aplicação.</p></details>
       <details><summary>Posso cancelar quando quiser?</summary><p>Sim. A assinatura é mensal e pode ser cancelada a qualquer momento na sua conta.</p></details>
     </div>
@@ -248,12 +331,12 @@
     <div class="container">
       <h2 class="sec-titulo">Lições por classe</h2>
       <p class="sec-sub">3º Trimestre de 2026 · <b>Adultos:</b> A Igreja dos Gentios — da chamada missionária à consolidação do Evangelho entre os povos · <b>Jovens:</b> Fidelidade às Escrituras em oposição à apostasia (lições espirituais no livro de Juízes) · <b>Adolescentes:</b> Apóstolo Paulo, o Grande Missionário</p>
-      <div class="abas">
-        <button class="aba ativa" onclick="aba(this,'Adultos')">Adultos</button>
-        <button class="aba" onclick="aba(this,'Jovens')">Jovens</button>
-        <button class="aba" onclick="aba(this,'Adolescentes')">Adolescentes</button>
+      <div class="abas" role="tablist" aria-label="Classes">
+        <button class="aba ativa" type="button" role="tab" aria-selected="true" onclick="aba(this,'Adultos')">Adultos</button>
+        <button class="aba" type="button" role="tab" aria-selected="false" onclick="aba(this,'Jovens')">Jovens</button>
+        <button class="aba" type="button" role="tab" aria-selected="false" onclick="aba(this,'Adolescentes')">Adolescentes</button>
       </div>
-      <div class="grid g3" id="lista-licoes"></div>
+      <div class="grid g3" id="lista-licoes" role="tabpanel" aria-live="polite"></div>
       <div class="aviso">🔓 A <b>Lição 5 de Adultos</b> está aberta como demonstração gratuita. As demais fazem parte do EBD Dinâmica Premium. Os títulos seguem o currículo do trimestre em uso nas classes (Lições Bíblicas · CPAD); todo o conteúdo do EBD Dinâmica é complementar e autoral.</div>
     </div>
   </section>
@@ -263,7 +346,7 @@
 <div class="pagina" id="pg-licao">
   <div class="licao-topo">
     <div class="container">
-      <div class="migalha"><a onclick="ir('home')">Início</a> › <a onclick="ir('catalogo')">Lições</a> › <span id="licao-classe">Adultos</span> › Lição 5</div>
+      <div class="migalha"><a href="#home" onclick="return ir('home')">Início</a> › <a href="#catalogo" onclick="return ir('catalogo')">Lições</a> › <span id="licao-classe">Adultos</span> › Lição 5</div>
       <span class="badge badge-gratis">DEMONSTRAÇÃO GRATUITA</span>
       <h1 style="font-size:1.9rem;margin-top:10px">Lição 5 — Cristo entre os Filósofos: o Deus Desconhecido se Revela</h1>
       <div class="licao-meta">
@@ -361,10 +444,10 @@
 
       <div class="bloco">
         <h3><span class="num-bloco">6</span> Recursos para download</h3>
-        <div class="download"><span class="ext ext-ppt">PPT</span><div class="info"><b>Slides da Lição 5</b><span>13 slides · editável · 4,2 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
-        <div class="download"><span class="ext ext-pdf">PDF</span><div class="info"><b>Estudo completo em PDF</b><span>10 páginas · 1,8 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
-        <div class="download"><span class="ext ext-map">MAPA</span><div class="info"><b>Mapa mental da lição</b><span>PNG · 0,6 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
-        <div class="download"><span class="ext ext-img">IMG</span><div class="info"><b>Quadro comparativo: epicurismo × estoicismo × Evangelho</b><span>PNG · 0,9 MB</span></div><button class="btn btn-contorno btn-sm" onclick="alert('Protótipo: download simulado.')">Baixar</button></div>
+        <div class="download"><span class="ext ext-ppt">PPT</span><div class="info"><b>Slides da Lição 5</b><span>13 slides · editável · 203 KB</span></div><a class="btn btn-contorno btn-sm" href="licoes/licao-05/Licao-05-Slides-Adultos.pptx" download>Baixar</a></div>
+        <div class="download"><span class="ext ext-pdf">PDF</span><div class="info"><b>Estudo completo em PDF</b><span>4 páginas · 114 KB</span></div><a class="btn btn-contorno btn-sm" href="licoes/licao-05/Licao-05-Estudo-Completo.pdf" download>Baixar</a></div>
+        <div class="download"><span class="ext ext-map">MAPA</span><div class="info"><b>Mapa mental da lição</b><span>Produção pendente</span></div><span class="btn btn-contorno btn-sm" aria-disabled="true">Em produção</span></div>
+        <div class="download"><span class="ext ext-img">IMG</span><div class="info"><b>Quadro comparativo: epicurismo × estoicismo × Evangelho</b><span>Incluído no slide 5</span></div><a class="btn btn-contorno btn-sm" href="licoes/licao-05/Licao-05-Slides-Adultos.pptx" download>Baixar slides</a></div>
       </div>
 
       <div class="bloco">
@@ -388,28 +471,29 @@
   <section>
     <div class="container chat-wrap">
       <h2 class="sec-titulo">Assistente EBD Dinâmica</h2>
-      <p class="sec-sub">Demonstração · Respostas fundamentadas na Lição 5 e na base autorizada da plataforma.</p>
+      <p class="sec-sub">Demonstração com respostas pré-configuradas para a Lição 5.</p>
       <div class="chat">
         <div class="chat-cab">
           <div class="avatar">🤖</div>
           <div><b>Assistente EBD Dinâmica</b><small>Contexto: Lição 5 — Cristo entre os Filósofos (Atos 17)</small></div>
         </div>
-        <div class="chat-corpo" id="chat-corpo">
+        <div class="chat-corpo" id="chat-corpo" aria-live="polite" aria-label="Conversa com o assistente">
           <div class="msg msg-ia">A paz do Senhor, professor! Sou o Assistente EBD Dinâmica. Posso explicar tópicos da lição, sugerir aplicações por faixa etária e ajudar no plano de aula. Como posso ajudar na sua preparação?</div>
         </div>
         <div class="sugestoes">
-          <span class="sugestao" onclick="perguntar(this.textContent)">O que era o Areópago?</span>
-          <span class="sugestao" onclick="perguntar(this.textContent)">Quem eram os epicureus e os estoicos?</span>
-          <span class="sugestao" onclick="perguntar(this.textContent)">Como adaptar essa lição para adolescentes?</span>
-          <span class="sugestao" onclick="perguntar(this.textContent)">Sugira uma introdução de 5 minutos</span>
+          <button class="sugestao" type="button" onclick="perguntar(this.textContent)">O que era o Areópago?</button>
+          <button class="sugestao" type="button" onclick="perguntar(this.textContent)">Quem eram os epicureus e os estoicos?</button>
+          <button class="sugestao" type="button" onclick="perguntar(this.textContent)">Como adaptar essa lição para adolescentes?</button>
+          <button class="sugestao" type="button" onclick="perguntar(this.textContent)">Sugira uma introdução de 5 minutos</button>
         </div>
         <div class="chat-rodape">
+          <label class="sr-only" for="chat-input">Pergunta sobre a lição</label>
           <input id="chat-input" placeholder="Pergunte sobre a lição..." onkeydown="if(event.key==='Enter')enviar()">
-          <button class="btn btn-primario" onclick="enviar()">Enviar</button>
+          <button class="btn btn-primario" type="button" onclick="enviar()">Enviar</button>
         </div>
       </div>
-      <p class="limite-ia">Demonstração: <b id="creditos">3</b> pergunta(s) restante(s) · Assinantes possuem limites ampliados conforme o plano.</p>
-      <div class="aviso" style="max-width:760px;margin:20px auto">ℹ️ O Assistente é um apoio ao professor — não substitui a Bíblia, o estudo pessoal, a oração nem a orientação pastoral. Respostas indicam referências e declaram incerteza quando a base não é suficiente.</div>
+      <p class="limite-ia" aria-live="polite">Demonstração: <b id="creditos">3</b> pergunta(s) restante(s) · Assinantes possuem limites ampliados conforme o plano.</p>
+      <div class="aviso" style="max-width:760px;margin:20px auto">ℹ️ Nesta demonstração, as respostas são pré-configuradas. No produto, o Assistente será um apoio ao professor — não substituirá a Bíblia, o estudo pessoal, a oração nem a orientação pastoral.</div>
     </div>
   </section>
 </div>
@@ -456,21 +540,110 @@
 <div class="pagina" id="pg-login">
   <section>
     <div class="container">
-      <div class="form-box">
+      <form class="form-box" onsubmit="simularLogin(event)">
         <h2 style="text-align:center;margin-bottom:6px">Entrar</h2>
         <p style="text-align:center;font-size:.88rem;color:var(--cinza)">Acesse sua conta EBD Dinâmica</p>
-        <label>E-mail</label>
-        <input type="email" placeholder="seu@email.com">
-        <label>Senha</label>
-        <input type="password" placeholder="••••••••">
-        <button class="btn btn-primario" style="width:100%;margin-top:22px" onclick="alert('Protótipo: login simulado.');ir('premium')">Entrar</button>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="••••••••" autocomplete="current-password" required>
+        <button class="btn btn-primario" type="submit" style="width:100%;margin-top:22px">Entrar</button>
+        <button class="btn btn-contorno" type="button" style="width:100%;margin-top:10px" onclick="ir('admin')">Acessar como administrador</button>
         <p class="form-alt"><a href="#" onclick="alert('Protótipo: fluxo de recuperação de senha.');return false"><u>Esqueci minha senha</u></a></p>
         <p class="form-alt">Ainda não tem conta? <a href="#" onclick="alert('Protótipo: fluxo de cadastro.');return false"><b><u>Cadastre-se grátis</u></b></a></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== ADMINISTRAÇÃO ==================== -->
+<div class="pagina" id="pg-admin">
+  <div class="admin-topo">
+    <div class="container">
+      <div>
+        <span class="admin-selo">● Sessão administrativa</span>
+        <h1 style="font-size:1.9rem;margin-top:10px">Materiais das lições</h1>
+        <p>Organize slides, estudos, mapas mentais e recursos de apoio por classe e lição.</p>
+      </div>
+      <div class="admin-resumo" aria-label="Resumo dos materiais">
+        <div class="admin-indicador"><b id="admin-total">3</b><span>materiais</span></div>
+        <div class="admin-indicador"><b id="admin-publicados">2</b><span>publicados</span></div>
+        <div class="admin-indicador"><b id="admin-pendentes">1</b><span>pendência</span></div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="container admin-grid">
+      <form class="admin-form" id="form-material" onsubmit="adicionarMateriais(event)">
+        <h3>Novo material</h3>
+        <p class="apoio">Protótipo local: os arquivos permanecem somente nesta sessão.</p>
+
+        <div class="campo campo-duplo">
+          <div>
+            <label for="admin-classe">Classe</label>
+            <select id="admin-classe" onchange="atualizarLicoesAdmin()">
+              <option>Adultos</option>
+              <option>Jovens</option>
+              <option>Adolescentes</option>
+            </select>
+          </div>
+          <div>
+            <label for="admin-licao">Lição</label>
+            <select id="admin-licao"></select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="admin-titulo">Título do material</label>
+          <input id="admin-titulo" type="text" placeholder="Preenchido pelo nome do arquivo">
+        </div>
+
+        <div class="campo">
+          <label for="admin-tipo">Tipo</label>
+          <select id="admin-tipo">
+            <option value="Slides">Slides editáveis</option>
+            <option value="Estudo">Estudo completo</option>
+            <option value="Mapa mental">Mapa mental</option>
+            <option value="Imagem">Imagem ou infográfico</option>
+            <option value="Apoio">Material de apoio</option>
+          </select>
+        </div>
+
+        <fieldset class="campo" style="border:0">
+          <legend class="campo-label">Visibilidade</legend>
+          <div class="segmentado">
+            <label><input type="radio" name="visibilidade" value="Rascunho" checked>Rascunho</label>
+            <label><input type="radio" name="visibilidade" value="Premium">Premium</label>
+            <label><input type="radio" name="visibilidade" value="Público">Público</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <span class="campo-label">Arquivos</span>
+          <label class="upload-drop" id="upload-drop" for="admin-arquivos">
+            <span><b>↑ Selecionar ou arrastar arquivos</b><span>PPTX, PDF, DOCX, PNG, JPG ou WEBP · até 25 MB por arquivo</span></span>
+          </label>
+          <input class="sr-only" id="admin-arquivos" type="file" multiple accept=".ppt,.pptx,.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" onchange="selecionarArquivos(this.files)">
+          <div class="fila-arquivos" id="fila-arquivos" aria-live="polite"></div>
+        </div>
+
+        <label class="aceite"><input id="admin-direitos" type="checkbox" required>Confirmo que o material é autoral ou possui autorização para uso.</label>
+        <button class="btn btn-primario" id="admin-enviar" type="submit" style="width:100%" disabled>↑ Adicionar à biblioteca</button>
+        <div class="admin-feedback" id="admin-feedback" aria-live="polite"></div>
+      </form>
+
+      <div>
+        <div class="biblioteca-cab">
+          <div><h3>Biblioteca da lição</h3><p>Materiais existentes e adicionados nesta sessão.</p></div>
+          <div><label class="sr-only" for="admin-filtro">Filtrar materiais</label><select class="filtro-admin" id="admin-filtro" onchange="renderMateriaisAdmin()"><option value="Todos">Todos</option><option value="Adultos">Adultos</option><option value="Jovens">Jovens</option><option value="Adolescentes">Adolescentes</option></select></div>
+        </div>
+        <div class="arquivo-lista" id="admin-materiais" aria-live="polite"></div>
       </div>
     </div>
   </section>
 </div>
 
+</main>
 <footer>
   <div class="container">
     <div class="grid g4">
@@ -478,9 +651,9 @@
         <div class="logo" style="color:#fff">EBD <span>Dinâmica</span></div>
         <p style="font-size:.85rem;margin-top:10px">Plataforma de preparação e apoio ao professor da Escola Bíblica Dominical.</p>
       </div>
-      <div><h4>Plataforma</h4><a onclick="ir('catalogo')">Lições</a><a onclick="ir('planos')">Planos</a><a onclick="ir('assistente')">Assistente IA</a></div>
-      <div><h4>Conteúdo</h4><a href="#" onclick="return false">Artigos para professores</a><a href="#" onclick="return false">Declaração doutrinária</a><a href="#" onclick="return false">Perguntas frequentes</a></div>
-      <div><h4>Legal</h4><a href="#" onclick="return false">Termos de uso</a><a href="#" onclick="return false">Privacidade</a><a href="#" onclick="return false">Direitos autorais</a></div>
+      <div><h4>Plataforma</h4><a href="#catalogo" onclick="return ir('catalogo')">Lições</a><a href="#planos" onclick="return ir('planos')">Planos</a><a href="#assistente" onclick="return ir('assistente')">Assistente IA</a></div>
+      <div><h4>Conteúdo</h4><span class="footer-pendente" title="Em produção">Artigos para professores</span><span class="footer-pendente" title="Em produção">Declaração doutrinária</span><span class="footer-pendente" title="Em produção">Perguntas frequentes</span></div>
+      <div><h4>Legal</h4><span class="footer-pendente" title="Em produção">Termos de uso</span><span class="footer-pendente" title="Em produção">Privacidade</span><span class="footer-pendente" title="Em produção">Direitos autorais</span></div>
     </div>
     <div class="footer-base">© 2026 EBD Dinâmica · Protótipo navegável — conteúdo ilustrativo, sujeito a revisão bíblica, doutrinária e pedagógica.</div>
   </div>
@@ -488,10 +661,41 @@
 
 <script>
 /* navegação */
-function ir(p){
-  document.querySelectorAll('.pagina').forEach(x=>x.classList.remove('ativa'));
-  document.getElementById('pg-'+p).classList.add('ativa');
+const paginasValidas=['home','catalogo','licao','premium','assistente','planos','login','admin'];
+function ir(p,registrarHistorico=true){
+  if(!paginasValidas.includes(p))p='home';
+  document.querySelectorAll('.pagina').forEach(x=>{
+    x.classList.remove('ativa');
+    x.setAttribute('aria-hidden','true');
+  });
+  const pagina=document.getElementById('pg-'+p);
+  pagina.classList.add('ativa');
+  pagina.setAttribute('aria-hidden','false');
+  document.querySelectorAll('.nav-links [data-page]').forEach(link=>{
+    if(link.dataset.page===p)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  fecharMenu();
+  if(registrarHistorico&&window.location.hash!=='#'+p)history.pushState(null,'','#'+p);
   window.scrollTo({top:0});
+  if(registrarHistorico){
+    const titulo=pagina.querySelector('h1,h2');
+    if(titulo){titulo.setAttribute('tabindex','-1');titulo.focus({preventScroll:true})}
+  }
+  return false;
+}
+function toggleMenu(botao){
+  const menu=document.getElementById('menu-principal');
+  const aberto=menu.classList.toggle('aberta');
+  botao.setAttribute('aria-expanded',String(aberto));
+  botao.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');
+}
+function fecharMenu(){
+  const menu=document.getElementById('menu-principal');
+  const botao=document.querySelector('.menu-toggle');
+  menu.classList.remove('aberta');
+  botao.setAttribute('aria-expanded','false');
+  botao.setAttribute('aria-label','Abrir menu');
 }
 
 /* catálogo */
@@ -546,16 +750,22 @@ let classeAtual='Adultos';
 function renderLicoes(){
   const el=document.getElementById('lista-licoes');
   el.innerHTML=licoes[classeAtual].map(l=>`
-    <div class="card licao-card" onclick="abrirLicao(${l.n})">
+    <button class="card licao-card" type="button" onclick="abrirLicao(${l.n})" aria-label="Abrir Lição ${l.n}: ${l.t}">
       <div class="num">Lição ${l.n}</div>
       <h3 style="margin-top:6px">${l.t}</h3>
       <div class="ref">📖 ${l.r}</div>
       <span class="badge ${l.gratis?'badge-gratis':'badge-premium'}">${l.gratis?'DEMONSTRAÇÃO GRATUITA':'PREMIUM'}</span>
-    </div>`).join('');
+    </button>`).join('');
 }
 function aba(btn,c){
-  document.querySelectorAll('.aba').forEach(a=>a.classList.remove('ativa'));
-  btn.classList.add('ativa');classeAtual=c;renderLicoes();
+  document.querySelectorAll('.aba').forEach(a=>{
+    a.classList.remove('ativa');
+    a.setAttribute('aria-selected','false');
+  });
+  btn.classList.add('ativa');
+  btn.setAttribute('aria-selected','true');
+  classeAtual=c;
+  renderLicoes();
 }
 function abrirLicao(n){
   document.getElementById('licao-classe').textContent=classeAtual;
@@ -564,14 +774,209 @@ function abrirLicao(n){
 }
 renderLicoes();
 
+/* administração */
+let arquivosPendentes=[];
+let proximoMaterialId=4;
+const materiaisAdmin=[
+  {id:1,nome:'Slides da Lição 5',arquivo:'Licao-05-Slides-Adultos.pptx',classe:'Adultos',licao:5,tipo:'Slides',visibilidade:'Público',tamanho:'203 KB',url:'licoes/licao-05/Licao-05-Slides-Adultos.pptx',fixo:true},
+  {id:2,nome:'Estudo completo da Lição 5',arquivo:'Licao-05-Estudo-Completo.pdf',classe:'Adultos',licao:5,tipo:'Estudo',visibilidade:'Público',tamanho:'114 KB',url:'licoes/licao-05/Licao-05-Estudo-Completo.pdf',fixo:true},
+  {id:3,nome:'Mapa mental da Lição 5',arquivo:'Arquivo ainda não enviado',classe:'Adultos',licao:5,tipo:'Mapa mental',visibilidade:'Pendente',tamanho:'—',url:'',fixo:true}
+];
+
+function atualizarLicoesAdmin(){
+  const classe=document.getElementById('admin-classe').value;
+  const select=document.getElementById('admin-licao');
+  const valorAtual=Number(select.value)||5;
+  select.replaceChildren();
+  licoes[classe].forEach(licao=>{
+    const option=document.createElement('option');
+    option.value=licao.n;
+    option.textContent=`Lição ${licao.n} — ${licao.t}`;
+    if(licao.n===valorAtual)option.selected=true;
+    select.appendChild(option);
+  });
+}
+
+function formatarBytes(bytes){
+  if(bytes<1024)return `${bytes} B`;
+  if(bytes<1024*1024)return `${Math.round(bytes/1024)} KB`;
+  return `${(bytes/(1024*1024)).toFixed(1).replace('.',',')} MB`;
+}
+
+function extensaoArquivo(nome){
+  const partes=nome.split('.');
+  return partes.length>1?partes.pop().toUpperCase():'ARQ';
+}
+
+function selecionarArquivos(files){
+  const permitidas=['PPT','PPTX','PDF','DOC','DOCX','PNG','JPG','JPEG','WEBP'];
+  const maximo=25*1024*1024;
+  const recebidos=Array.from(files);
+  const invalidos=recebidos.filter(file=>!permitidas.includes(extensaoArquivo(file.name))||file.size>maximo);
+  arquivosPendentes=recebidos.filter(file=>permitidas.includes(extensaoArquivo(file.name))&&file.size<=maximo);
+  const feedback=document.getElementById('admin-feedback');
+  feedback.textContent=invalidos.length?`${invalidos.length} arquivo(s) ignorado(s) por formato ou tamanho.`:'';
+  renderFilaArquivos();
+}
+
+function renderFilaArquivos(){
+  const fila=document.getElementById('fila-arquivos');
+  fila.replaceChildren();
+  arquivosPendentes.forEach(file=>{
+    const item=document.createElement('div');
+    item.className='fila-item';
+    const nome=document.createElement('span');
+    nome.textContent=file.name;
+    const tamanho=document.createElement('span');
+    tamanho.textContent=formatarBytes(file.size);
+    item.append(nome,tamanho);
+    fila.appendChild(item);
+  });
+  document.getElementById('admin-enviar').disabled=arquivosPendentes.length===0;
+}
+
+function classeStatus(visibilidade){
+  if(visibilidade==='Rascunho')return 'status-rascunho';
+  if(visibilidade==='Pendente')return 'status-pendente';
+  return 'status-publicado';
+}
+
+function renderMateriaisAdmin(){
+  const lista=document.getElementById('admin-materiais');
+  const filtro=document.getElementById('admin-filtro').value;
+  const materiais=materiaisAdmin.filter(material=>filtro==='Todos'||material.classe===filtro);
+  lista.replaceChildren();
+  if(!materiais.length){
+    const vazio=document.createElement('div');
+    vazio.className='admin-vazio';
+    vazio.textContent='Nenhum material cadastrado para esta classe.';
+    lista.appendChild(vazio);
+  }
+  materiais.forEach(material=>{
+    const row=document.createElement('div');
+    row.className='arquivo-row';
+
+    const ext=document.createElement('div');
+    ext.className='arquivo-ext';
+    ext.textContent=material.url?extensaoArquivo(material.arquivo):'—';
+
+    const nome=document.createElement('div');
+    nome.className='arquivo-nome';
+    const titulo=document.createElement('b');
+    titulo.textContent=material.nome;
+    const meta=document.createElement('span');
+    meta.textContent=`${material.classe} · Lição ${material.licao} · ${material.tamanho}`;
+    nome.append(titulo,meta);
+
+    const tipo=document.createElement('div');
+    tipo.className='arquivo-tipo';
+    tipo.textContent=material.tipo;
+
+    const status=document.createElement('span');
+    status.className=`status-admin ${classeStatus(material.visibilidade)}`;
+    status.textContent=material.visibilidade;
+
+    const acoes=document.createElement('div');
+    acoes.className='arquivo-acoes';
+    if(material.url){
+      const baixar=document.createElement('a');
+      baixar.className='icon-btn neutro';
+      baixar.href=material.url;
+      baixar.download=material.arquivo;
+      baixar.title='Baixar arquivo';
+      baixar.setAttribute('aria-label',`Baixar ${material.nome}`);
+      baixar.textContent='↓';
+      acoes.appendChild(baixar);
+    }
+    if(!material.fixo){
+      const remover=document.createElement('button');
+      remover.className='icon-btn';
+      remover.type='button';
+      remover.title='Remover da sessão';
+      remover.setAttribute('aria-label',`Remover ${material.nome}`);
+      remover.textContent='×';
+      remover.addEventListener('click',()=>removerMaterial(material.id));
+      acoes.appendChild(remover);
+    }
+    row.append(ext,nome,tipo,status,acoes);
+    lista.appendChild(row);
+  });
+  atualizarResumoAdmin();
+}
+
+function atualizarResumoAdmin(){
+  document.getElementById('admin-total').textContent=materiaisAdmin.length;
+  document.getElementById('admin-publicados').textContent=materiaisAdmin.filter(m=>m.visibilidade==='Público'||m.visibilidade==='Premium').length;
+  document.getElementById('admin-pendentes').textContent=materiaisAdmin.filter(m=>m.visibilidade==='Pendente'||m.visibilidade==='Rascunho').length;
+}
+
+function adicionarMateriais(event){
+  event.preventDefault();
+  if(!arquivosPendentes.length)return;
+  const classe=document.getElementById('admin-classe').value;
+  const licao=Number(document.getElementById('admin-licao').value);
+  const tipo=document.getElementById('admin-tipo').value;
+  const tituloInformado=document.getElementById('admin-titulo').value.trim();
+  const visibilidade=document.querySelector('input[name="visibilidade"]:checked').value;
+  arquivosPendentes.forEach((file,index)=>{
+    materiaisAdmin.unshift({
+      id:proximoMaterialId++,
+      nome:tituloInformado&&arquivosPendentes.length===1?tituloInformado:file.name.replace(/\.[^.]+$/,''),
+      arquivo:file.name,
+      classe,
+      licao,
+      tipo,
+      visibilidade,
+      tamanho:formatarBytes(file.size),
+      url:URL.createObjectURL(file),
+      fixo:false
+    });
+  });
+  const quantidade=arquivosPendentes.length;
+  arquivosPendentes=[];
+  document.getElementById('admin-arquivos').value='';
+  document.getElementById('admin-titulo').value='';
+  document.getElementById('admin-direitos').checked=false;
+  document.getElementById('admin-feedback').textContent=`${quantidade} material(is) adicionado(s) à biblioteca desta sessão.`;
+  renderFilaArquivos();
+  renderMateriaisAdmin();
+}
+
+function removerMaterial(id){
+  const indice=materiaisAdmin.findIndex(material=>material.id===id&&!material.fixo);
+  if(indice<0)return;
+  if(materiaisAdmin[indice].url.startsWith('blob:'))URL.revokeObjectURL(materiaisAdmin[indice].url);
+  materiaisAdmin.splice(indice,1);
+  document.getElementById('admin-feedback').textContent='Material removido da sessão.';
+  renderMateriaisAdmin();
+}
+
+function configurarUploadAdmin(){
+  const drop=document.getElementById('upload-drop');
+  ['dragenter','dragover'].forEach(tipo=>drop.addEventListener(tipo,event=>{
+    event.preventDefault();
+    drop.classList.add('ativa');
+  }));
+  ['dragleave','drop'].forEach(tipo=>drop.addEventListener(tipo,event=>{
+    event.preventDefault();
+    drop.classList.remove('ativa');
+  }));
+  drop.addEventListener('drop',event=>selecionarArquivos(event.dataTransfer.files));
+}
+
+atualizarLicoesAdmin();
+renderMateriaisAdmin();
+configurarUploadAdmin();
+
 /* premium */
 function mudaDuracao(){alert('Protótipo: o plano de aula seria reorganizado para '+document.getElementById('duracao').value+'.')}
 function favoritar(e){e.preventDefault();alert('Protótipo: lição salva nos favoritos.');return false}
+function simularLogin(e){e.preventDefault();alert('Protótipo: login simulado.');ir('premium')}
 
 /* assistente */
 let creditos=3;
 const respostas={
-  'areopago':'O Areópago designava tanto a Colina de Marte, em Atenas, quanto o conselho de sábios que ali se reunia — a instância intelectual mais respeitada da cidade. Foi levado até lá que Paulo proferiu o discurso de Atos 17.22-31, partindo do altar "ao Deus desconhecido" para anunciar o Deus Criador.\n\n📚 Fonte: Estudo da Lição 5, tópico II · At 17.19',
+  'areopago':'Areópago era o nome da Colina de Ares e também do conselho ateniense associado a ela. Em Atos 17, o termo pode indicar o local ou o conselho diante do qual Paulo falou. Ele partiu do altar "ao Deus desconhecido" para anunciar o Deus Criador (At 17.19,22-31).\n\n📚 Fonte: Estudo da Lição 5, tópico II · At 17.19',
   'filosofos':'Os epicureus, seguidores de Epicuro, viam o prazer (entendido como ausência de dor) como bem supremo, criam em deuses distantes e na morte como fim de tudo. Os estoicos, seguidores de Zenão, exaltavam razão, virtude e autocontrole, com uma divindade impessoal e fatalista. Ambos negavam a ressurreição — por isso o discurso de Paulo se tornou o ponto de ruptura (At 17.18,32; 1Co 15.32).\n\n📚 Fonte: Estudo da Lição 5, tópico II',
   'adolescentes':'Para adolescentes, sugiro:\n1. Abrir com a imagem do "altar ao deus desconhecido": o que as pessoas colocam no lugar de Deus sem perceber (fama, jogos, aparência)?\n2. Trocar termos como "epicurismo" e "estoicismo" por exemplos concretos: "curtir a vida acima de tudo" e "eu me basto";\n3. Usar a atividade do mural de "altares de hoje", apresentando ao final o Deus que se revela em Jesus.\n\n📚 Fonte: Aplicações por faixa etária, Lição 5',
   'introdução':'Introdução sugerida (5 min):\nPergunte à classe: "Se você pudesse conversar sobre fé com as pessoas mais estudadas da sua cidade, por onde começaria?" Ouça 2 ou 3 respostas. Então apresente a cena: Paulo, sozinho em Atenas, cercado de altares e filósofos — e um altar curioso: "ao Deus desconhecido". Conclua: "Hoje veremos como Paulo transformou esse altar numa ponte para anunciar Cristo."\n\n📚 Fonte: Plano de aula da Lição 5 (45 min)'
@@ -601,7 +1006,9 @@ function enviar(){
   setTimeout(()=>{bolha.textContent=responder(txt);corpo.scrollTop=corpo.scrollHeight},700);
 }
 
-ir('home');
+window.addEventListener('popstate',()=>ir(window.location.hash.slice(1)||'home',false));
+window.addEventListener('hashchange',()=>ir(window.location.hash.slice(1)||'home',false));
+ir(window.location.hash.slice(1)||'home',false);
 </script>
 </body>
 </html>
