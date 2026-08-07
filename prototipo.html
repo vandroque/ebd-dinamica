@@ -147,6 +147,21 @@
   .form-box input{width:100%;padding:11px 14px;border:1.5px solid var(--borda);border-radius:8px;font-size:.95rem;outline:none}
   .form-box input:focus{border-color:var(--azul)}
   .form-alt{text-align:center;font-size:.85rem;color:var(--cinza);margin-top:18px}
+  .login-card{max-width:460px;padding:34px 32px;position:relative;overflow:hidden}
+  .login-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--dourado),var(--azul))}
+  .login-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--dourado-claro);color:#7d620d;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+  .login-card h2{font-size:1.65rem;margin-bottom:6px}
+  .login-card p{font-size:.92rem;color:var(--cinza)}
+  .login-feedback{min-height:20px;margin:16px 0 4px;font-size:.84rem;font-weight:600}
+  .login-feedback.sucesso{color:var(--verde)}
+  .login-feedback.erro{color:#b42318}
+  .login-options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px;font-size:.84rem}
+  .login-options label{display:flex;align-items:center;gap:6px;color:#3d4756;margin:0}
+  .login-options a{color:var(--azul);font-weight:600}
+  .login-divider{display:flex;align-items:center;gap:10px;margin:18px 0 10px;color:var(--cinza);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+  .login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--borda)}
+  .social-btn{display:flex;justify-content:center;align-items:center;gap:8px}
+  .social-btn .icon{font-size:1rem}
 
   /* administração */
   .admin-topo{background:#fff;border-bottom:1px solid var(--borda);padding:36px 0 30px}
@@ -540,16 +555,23 @@
 <div class="pagina" id="pg-login">
   <section>
     <div class="container">
-      <form class="form-box" onsubmit="simularLogin(event)">
-        <h2 style="text-align:center;margin-bottom:6px">Entrar</h2>
-        <p style="text-align:center;font-size:.88rem;color:var(--cinza)">Acesse sua conta EBD Dinâmica</p>
+      <form class="form-box login-card" onsubmit="simularLogin(event)">
+        <span class="login-badge">Acesso professor</span>
+        <h2 style="text-align:center;margin-bottom:6px">Entrar na plataforma</h2>
+        <p style="text-align:center">Acesse lições, materiais e recursos de apoio para a sua aula.</p>
+        <div id="login-feedback" class="login-feedback" role="status" aria-live="polite"></div>
         <label for="email">E-mail</label>
         <input id="email" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
         <label for="senha">Senha</label>
         <input id="senha" name="senha" type="password" placeholder="••••••••" autocomplete="current-password" required>
-        <button class="btn btn-primario" type="submit" style="width:100%;margin-top:22px">Entrar</button>
+        <div class="login-options">
+          <label for="lembrar"><input id="lembrar" type="checkbox">Lembrar-me</label>
+          <a href="#" onclick="alert('Protótipo: fluxo de recuperação de senha.');return false">Esqueci a senha</a>
+        </div>
+        <button class="btn btn-primario" type="submit" style="width:100%;margin-top:18px">Entrar</button>
         <button class="btn btn-contorno" type="button" style="width:100%;margin-top:10px" onclick="ir('admin')">Acessar como administrador</button>
-        <p class="form-alt"><a href="#" onclick="alert('Protótipo: fluxo de recuperação de senha.');return false"><u>Esqueci minha senha</u></a></p>
+        <div class="login-divider">ou</div>
+        <button class="btn btn-contorno social-btn" type="button" style="width:100%;margin-top:0" onclick="alert('Protótipo: login social em construção.');return false"><span class="icon">G</span>Continuar com Google</button>
         <p class="form-alt">Ainda não tem conta? <a href="#" onclick="alert('Protótipo: fluxo de cadastro.');return false"><b><u>Cadastre-se grátis</u></b></a></p>
       </form>
     </div>
@@ -971,7 +993,30 @@ configurarUploadAdmin();
 /* premium */
 function mudaDuracao(){alert('Protótipo: o plano de aula seria reorganizado para '+document.getElementById('duracao').value+'.')}
 function favoritar(e){e.preventDefault();alert('Protótipo: lição salva nos favoritos.');return false}
-function simularLogin(e){e.preventDefault();alert('Protótipo: login simulado.');ir('premium')}
+function simularLogin(e){
+  e.preventDefault();
+  const feedback=document.getElementById('login-feedback');
+  const email=document.getElementById('email').value.trim();
+  const senha=document.getElementById('senha').value.trim();
+
+  feedback.className='login-feedback erro';
+  if(!email || !senha){
+    feedback.textContent='Preencha seu e-mail e senha para continuar.';
+    return;
+  }
+  if(!email.includes('@') || !email.includes('.')){
+    feedback.textContent='Informe um e-mail válido para acessar a plataforma.';
+    return;
+  }
+  if(senha.length<4){
+    feedback.textContent='A senha precisa ter ao menos 4 caracteres no protótipo.';
+    return;
+  }
+
+  feedback.className='login-feedback sucesso';
+  feedback.textContent='Login simulado com sucesso. Redirecionando para o acesso premium...';
+  setTimeout(()=>ir('premium'),900);
+}
 
 /* assistente */
 let creditos=3;
