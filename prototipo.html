@@ -162,6 +162,8 @@
   .login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--borda)}
   .social-btn{display:flex;justify-content:center;align-items:center;gap:8px}
   .social-btn .icon{font-size:1rem}
+  .auth-switch{display:flex;justify-content:center;gap:8px;margin-top:14px;font-size:.84rem;color:var(--cinza)}
+  .auth-switch a{color:var(--azul);font-weight:700}
 
   /* administração */
   .admin-topo{background:#fff;border-bottom:1px solid var(--borda);padding:36px 0 30px}
@@ -572,7 +574,37 @@
         <button class="btn btn-contorno" type="button" style="width:100%;margin-top:10px" onclick="ir('admin')">Acessar como administrador</button>
         <div class="login-divider">ou</div>
         <button class="btn btn-contorno social-btn" type="button" style="width:100%;margin-top:0" onclick="alert('Protótipo: login social em construção.');return false"><span class="icon">G</span>Continuar com Google</button>
-        <p class="form-alt">Ainda não tem conta? <a href="#" onclick="alert('Protótipo: fluxo de cadastro.');return false"><b><u>Cadastre-se grátis</u></b></a></p>
+        <p class="form-alt">Ainda não tem conta? <a href="#" onclick="ir('cadastro');return false"><b><u>Cadastre-se grátis</u></b></a></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== CADASTRO ==================== -->
+<div class="pagina" id="pg-cadastro">
+  <section>
+    <div class="container">
+      <form class="form-box login-card" onsubmit="simularCadastro(event)">
+        <span class="login-badge">Cadastro gratuito</span>
+        <h2 style="text-align:center;margin-bottom:6px">Criar sua conta</h2>
+        <p style="text-align:center">Cadastre-se para acessar materiais, planos e o assistente da EBD Dinâmica.</p>
+        <div id="cadastro-feedback" class="login-feedback" role="status" aria-live="polite"></div>
+        <label for="cadastro-nome">Nome</label>
+        <input id="cadastro-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required>
+        <label for="cadastro-email">E-mail</label>
+        <input id="cadastro-email" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+        <label for="cadastro-senha">Senha</label>
+        <input id="cadastro-senha" name="senha" type="password" placeholder="••••••••" autocomplete="new-password" required>
+        <label for="cadastro-confirmar">Confirmar senha</label>
+        <input id="cadastro-confirmar" name="confirmar" type="password" placeholder="••••••••" autocomplete="new-password" required>
+        <div class="login-options" style="margin-top:12px">
+          <label for="aceitar-termos"><input id="aceitar-termos" type="checkbox" required>Aceito os termos</label>
+        </div>
+        <button class="btn btn-primario" type="submit" style="width:100%;margin-top:18px">Criar conta</button>
+        <div class="auth-switch">
+          <span>Já possui conta?</span>
+          <a href="#" onclick="ir('login');return false">Entrar</a>
+        </div>
       </form>
     </div>
   </section>
@@ -993,6 +1025,54 @@ configurarUploadAdmin();
 /* premium */
 function mudaDuracao(){alert('Protótipo: o plano de aula seria reorganizado para '+document.getElementById('duracao').value+'.')}
 function favoritar(e){e.preventDefault();alert('Protótipo: lição salva nos favoritos.');return false}
+function lerUsuarios(){
+  try{return JSON.parse(localStorage.getItem('ebd-dinamica-usuarios')||'[]');}
+  catch{return []}
+}
+
+function salvarUsuarios(usuarios){
+  localStorage.setItem('ebd-dinamica-usuarios', JSON.stringify(usuarios));
+}
+
+function simularCadastro(e){
+  e.preventDefault();
+  const feedback=document.getElementById('cadastro-feedback');
+  const nome=document.getElementById('cadastro-nome').value.trim();
+  const email=document.getElementById('cadastro-email').value.trim();
+  const senha=document.getElementById('cadastro-senha').value.trim();
+  const confirmar=document.getElementById('cadastro-confirmar').value.trim();
+
+  feedback.className='login-feedback erro';
+  if(!nome || !email || !senha || !confirmar){
+    feedback.textContent='Preencha todos os campos para concluir o cadastro.';
+    return;
+  }
+  if(!email.includes('@') || !email.includes('.')){
+    feedback.textContent='Informe um e-mail válido.';
+    return;
+  }
+  if(senha.length<4){
+    feedback.textContent='A senha deve ter ao menos 4 caracteres.';
+    return;
+  }
+  if(senha!==confirmar){
+    feedback.textContent='As senhas não conferem.';
+    return;
+  }
+
+  const usuarios=lerUsuarios();
+  if(usuarios.some(usuario=>usuario.email.toLowerCase()===email.toLowerCase())){
+    feedback.textContent='Este e-mail já está cadastrado no protótipo.';
+    return;
+  }
+
+  usuarios.push({nome, email:email.toLowerCase(), senha});
+  salvarUsuarios(usuarios);
+  feedback.className='login-feedback sucesso';
+  feedback.textContent='Conta criada com sucesso! Você já pode entrar na plataforma.';
+  setTimeout(()=>ir('login'),1000);
+}
+
 function simularLogin(e){
   e.preventDefault();
   const feedback=document.getElementById('login-feedback');
@@ -1008,13 +1088,16 @@ function simularLogin(e){
     feedback.textContent='Informe um e-mail válido para acessar a plataforma.';
     return;
   }
-  if(senha.length<4){
-    feedback.textContent='A senha precisa ter ao menos 4 caracteres no protótipo.';
+
+  const usuarios=lerUsuarios();
+  const usuario=usuarios.find(item=>item.email.toLowerCase()===email.toLowerCase() && item.senha===senha);
+  if(!usuario){
+    feedback.textContent='E-mail ou senha inválidos. Cadastre-se para criar uma conta.';
     return;
   }
 
   feedback.className='login-feedback sucesso';
-  feedback.textContent='Login simulado com sucesso. Redirecionando para o acesso premium...';
+  feedback.textContent=`Bem-vindo(a), ${usuario.nome}! Redirecionando para o acesso premium...`;
   setTimeout(()=>ir('premium'),900);
 }
 
