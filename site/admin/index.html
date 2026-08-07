@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EBD Dinâmica | Admin</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="admin-body">
+  <header class="topbar admin-topbar">
+    <div class="container nav-wrapper">
+      <a class="brand" href="../">EBD <span>Dinâmica</span></a>
+      <nav class="main-nav" aria-label="Navegação administrativa">
+        <a href="../" class="active">Site</a>
+        <a href="#">Dashboard</a>
+        <a href="#">Materiais</a>
+        <a href="#">Lições</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="../">Voltar ao site</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="admin-hero">
+    <div class="container admin-layout">
+      <div>
+        <span class="small-label">Administração</span>
+        <h1>Dashboard EBD Dinâmica</h1>
+        <p class="lead-small">Gerencie lições, materiais, membros e acesso às aulas.</p>
+      </div>
+      <div class="admin-login-box">
+        <div class="admin-card">
+          <h3>Login administrativo</h3>
+          <label class="field-label" for="admin-user">Usuário</label>
+          <input id="admin-user" type="text" value="admin" aria-label="Usuário administrativo" />
+          <label class="field-label" for="admin-password">Senha</label>
+          <input id="admin-password" type="password" value="admin123" aria-label="Senha administrativa" />
+          <button class="btn btn-primary full" id="admin-login">Entrar</button>
+          <p class="mini-text">Senha inicial: <strong>admin123</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container admin-summary">
+      <article class="summary-card">
+        <span class="summary-label">Lições</span>
+        <strong>12</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Membros</span>
+        <strong>128</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Aulas ativas</span>
+        <strong>03</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Pagamentos Pix</span>
+        <strong>24</strong>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer compact-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 EBD Dinâmica · Administração</span>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
