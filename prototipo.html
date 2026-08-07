@@ -571,7 +571,7 @@
           <a href="#" onclick="alert('Protótipo: fluxo de recuperação de senha.');return false">Esqueci a senha</a>
         </div>
         <button class="btn btn-primario" type="submit" style="width:100%;margin-top:18px">Entrar</button>
-        <button class="btn btn-contorno" type="button" style="width:100%;margin-top:10px" onclick="ir('admin')">Acessar como administrador</button>
+        <button class="btn btn-contorno" type="button" style="width:100%;margin-top:10px" onclick="abrirAdmin()">Acessar como administrador</button>
         <div class="login-divider">ou</div>
         <button class="btn btn-contorno social-btn" type="button" style="width:100%;margin-top:0" onclick="alert('Protótipo: login social em construção.');return false"><span class="icon">G</span>Continuar com Google</button>
         <p class="form-alt">Ainda não tem conta? <a href="#" onclick="ir('cadastro');return false"><b><u>Cadastre-se grátis</u></b></a></p>
@@ -1032,6 +1032,15 @@ function lerUsuarios(){
 
 function salvarUsuarios(usuarios){
   localStorage.setItem('ebd-dinamica-usuarios', JSON.stringify(usuarios));
+}
+
+function abrirAdmin(){
+  const senha=prompt('Digite a senha inicial de administrador:\n\nSenha: admin123');
+  if(senha==='admin123'){
+    ir('admin');
+  } else if(senha!==null){
+    alert('Senha incorreta. Use: admin123');
+  }
 }
 
 function simularCadastro(e){
