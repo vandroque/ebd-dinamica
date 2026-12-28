@@ -1,0 +1,89 @@
+# Publica o portal na HostGator por FTP.
+#
+# Roda sozinho quando a branch main muda em public_html/ ou ebd-app/, e também pelo
+# botão "Run workflow" na aba Actions. Só publica depois que os três segredos abaixo
+# existirem em Settings > Secrets and variables > Actions > Secrets:
+#   FTP_SERVIDOR  ex.: ftp.ebd-dinamica.com.br
+#   FTP_USUARIO   usuário de FTP do cPanel
+#   FTP_SENHA     senha desse usuário
+#
+# Variáveis opcionais (Settings > Secrets and variables > Actions > Variables):
+#   FTP_PASTA_PUBLICA  pasta das páginas, vista pelo FTP. Padrão: public_html/
+#   FTP_PASTA_APP      pasta do código interno, fora do public_html. Padrão: ebd-app/
+#   FTP_PROTOCOLO      ftps (padrão) ou ftp
+#
+# O config.php do servidor e o instalar.php nunca são enviados nem apagados.
+
+name: Publicar na HostGator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public_html/**'
+      - 'ebd-app/**'
+      - '.github/workflows/publicar-hostgator.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-hostgator
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    name: Conferir o PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sintaxe de todos os arquivos PHP
+        run: |
+          set -e
+          find public_html ebd-app -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  publicar:
+    name: Enviar por FTP
+    needs: conferir
+    runs-on: ubuntu-latest
+    env:
+      TEM_SEGREDOS: ${{ secrets.FTP_SERVIDOR != '' && secrets.FTP_USUARIO != '' && secrets.FTP_SENHA != '' }}
+    steps:
+      - name: Segredos do FTP
+        run: |
+          if [ "$TEM_SEGREDOS" != "true" ]; then
+            echo "::notice::Os segredos FTP_SERVIDOR, FTP_USUARIO e FTP_SENHA ainda não foram cadastrados. Nada foi publicado."
+          fi
+
+      - uses: actions/checkout@v4
+        if: env.TEM_SEGREDOS == 'true'
+
+      - name: Páginas do portal (public_html)
+        if: env.TEM_SEGREDOS == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          protocol: ${{ vars.FTP_PROTOCOLO || 'ftps' }}
+          local-dir: ./public_html/
+          server-dir: ${{ vars.FTP_PASTA_PUBLICA || 'public_html/' }}
+          state-name: .ebd-publicacao.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            instalar.php
+
+      - name: Código interno (ebd-app)
+        if: env.TEM_SEGREDOS == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          protocol: ${{ vars.FTP_PROTOCOLO || 'ftps' }}
+          local-dir: ./ebd-app/
+          server-dir: ${{ vars.FTP_PASTA_APP || 'ebd-app/' }}
+          state-name: .ebd-publicacao.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            config.php
