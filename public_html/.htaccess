@@ -1,6 +1,6 @@
 # EBD Dinâmica · portal
 Options -Indexes
-DirectoryIndex index.php
+DirectoryIndex index.php index.html
 
 # Bloqueia arquivos ocultos (.git, .env etc.)
 <FilesMatch "^\.">
