@@ -5,7 +5,7 @@ Portal de estudos semanais para professores da Escola Bíblica Dominical, em ebd
 ## Estrutura
 
 ```text
-public_html/      páginas do portal (vão para o public_html do domínio)
+public_html/      páginas do portal (vão para a pasta ebd-dinamica.com.br no servidor)
   admin/          painel: lições, rascunhos, membros e liberação do Pix
 ebd-app/          código interno e config.php (fica FORA do public_html)
 sql/              estrutura do banco (schema.sql) e atualizações

@@ -154,9 +154,9 @@ Linha em branco separa parágrafos. HTML não é aceito, por segurança.
 
 ## Publicação automática pelo GitHub
 
-A Action "Publicar na HostGator" (`.github/workflows/publicar-hostgator.yml`) envia `public_html/` e `ebd-app/` por FTP sempre que a branch `main` muda nessas pastas. O `config.php` do servidor e o `instalar.php` nunca são enviados nem apagados.
+Na HostGator, ebd-dinamica.com.br é um domínio adicional: as páginas ficam na pasta `ebd-dinamica.com.br`, na raiz da conta, e não no `public_html`, que é de outro site. A Action "Publicar na HostGator" (`.github/workflows/publicar-hostgator.yml`) envia o conteúdo de `public_html/` do repositório para `ebd-dinamica.com.br/` no servidor e `ebd-app/` para `ebd-app/`, por FTP, sempre que a branch `main` muda nessas pastas. O `config.php` do servidor e o `instalar.php` nunca são enviados nem apagados.
 
-1. No cPanel > **Contas FTP**, use a conta principal ou crie uma só para a publicação. A pasta inicial dela deve ser a sua pasta de usuário (a que contém o `public_html`).
+1. No cPanel > **Contas FTP**, use uma conta cuja pasta (Diretório) seja a raiz da conta, a que contém `ebd-dinamica.com.br`, `ebd-app` e `public_html`.
 2. No GitHub, repositório `ebd-dinamica` > **Settings > Secrets and variables > Actions > New repository secret**, crie:
    - `FTP_SERVIDOR`: o servidor FTP que o cPanel mostra (ex.: `ftp.ebd-dinamica.com.br`)
    - `FTP_USUARIO`: o usuário de FTP
@@ -168,10 +168,10 @@ A senha fica só nos Secrets do GitHub: ninguém a vê depois de salva, nem nos 
 
 ## Mudar o portal de /portal para a raiz
 
-1. Faça um backup do `public_html` pelo Gerenciador de Arquivos (Compactar).
+1. Faça um backup da pasta `ebd-dinamica.com.br` pelo Gerenciador de Arquivos (Compactar).
 2. Confira o `config.php` do servidor: `base_url` deve ser `https://ebd-dinamica.com.br`, sem `/portal`, e o bloco `pagamento` deve ter a chave Pix e o WhatsApp.
 3. Rode a primeira publicação (passo 4 acima). As páginas do portal passam a abrir em ebd-dinamica.com.br.
-4. A publicação troca o `.htaccess` do `public_html`. Se o cPanel guardava ali a versão do PHP, abra **cPanel > MultiPHP Manager** (ou "Selecionar versão do PHP") e escolha de novo 8.1 ou mais nova para o domínio; isso regrava o bloco da versão.
+4. A publicação troca o `.htaccess` da pasta `ebd-dinamica.com.br`. Se o cPanel guardava ali a versão do PHP, abra **cPanel > MultiPHP Manager** (ou "Selecionar versão do PHP") e escolha de novo 8.1 ou mais nova para o domínio; isso regrava o bloco da versão.
 5. Abra o site, entre com o administrador e confira o Painel.
-6. Apague do `public_html`: a pasta `portal` antiga, o `index.html` e o `prototipo.html` do protótipo, as pastas `site` e `ebd-dinamica` e qualquer pasta `.git`. Depois disso, quem abrir os endereços antigos de /portal é levado para a página certa.
+6. Apague de dentro de `ebd-dinamica.com.br` (nunca do `public_html`, que é de outro site): a pasta `portal` antiga, o `index.html` e o `prototipo.html` do protótipo, as pastas `site` e `ebd-dinamica` e qualquer pasta `.git`. Depois disso, quem abrir os endereços antigos de /portal é levado para a página certa.
 7. Se o cron usa `/home/SEU_USUARIO/portal/cron-importar.php`, ele continua igual se a pasta do código seguir com esse nome.
