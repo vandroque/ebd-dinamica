@@ -1,3 +1,7 @@
 # Pasta de pesquisa interna — NÃO publicar no site nem versionar
 materiais/
 Materiais/
+
+# Configuração com senhas do servidor: nunca versionar
+ebd-app/config.php
+.env
