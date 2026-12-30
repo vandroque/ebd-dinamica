@@ -8,7 +8,9 @@
 #   FTP_SENHA     senha desse usuário
 #
 # Variáveis opcionais (Settings > Secrets and variables > Actions > Variables):
-#   FTP_PASTA_PUBLICA  pasta das páginas, vista pelo FTP. Padrão: public_html/
+#   FTP_PASTA_PUBLICA  pasta das páginas, vista pelo FTP. Padrão: ebd-dinamica.com.br/
+#                      (o domínio é adicional na HostGator e tem pasta própria na raiz;
+#                      o public_html é de outro site e nunca recebe estes arquivos)
 #   FTP_PASTA_APP      pasta do código interno, fora do public_html. Padrão: ebd-app/
 #   FTP_PROTOCOLO      ftps (padrão) ou ftp
 #
@@ -53,6 +55,18 @@ jobs:
             echo "::notice::Os segredos FTP_SERVIDOR, FTP_USUARIO e FTP_SENHA ainda não foram cadastrados. Nada foi publicado."
           fi
 
+      - name: Conferir a pasta de destino
+        if: env.TEM_SEGREDOS == 'true'
+        env:
+          PASTA: ${{ vars.FTP_PASTA_PUBLICA || 'ebd-dinamica.com.br/' }}
+        run: |
+          echo "Páginas vão para: $PASTA"
+          case "$PASTA" in
+            public_html|public_html/|./public_html/|/public_html/|./|/|"")
+              echo "::error::A pasta $PASTA é a de outro site nesta conta da HostGator. Nada foi enviado."
+              exit 1;;
+          esac
+
       - uses: actions/checkout@v4
         if: env.TEM_SEGREDOS == 'true'
 
@@ -65,7 +79,7 @@ jobs:
           password: ${{ secrets.FTP_SENHA }}
           protocol: ${{ vars.FTP_PROTOCOLO || 'ftps' }}
           local-dir: ./public_html/
-          server-dir: ${{ vars.FTP_PASTA_PUBLICA || 'public_html/' }}
+          server-dir: ${{ vars.FTP_PASTA_PUBLICA || 'ebd-dinamica.com.br/' }}
           state-name: .ebd-publicacao.json
           exclude: |
             **/.git*
